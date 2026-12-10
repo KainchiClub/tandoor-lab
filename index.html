@@ -3,27 +3,23 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TANDOOR LAB — Editorial Motion Kitchen &amp; Indian Menu</title>
+  <title>TANDOOR LAB — Live Kitchen, Full Menu, QR &amp; WhatsApp Order</title>
 
   <!-- Typography: Instrument Serif + Plus Jakarta Sans + JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-  <!-- GSAP & ScrollTrigger -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-
   <style>
     :root {
-      --bg: #f3eee4;
-      --paper: #faf7f2;
-      --paper-2: #ede6d8;
-      --ink: #181615;
-      --muted: #665f58;
-      --line: rgba(24, 22, 21, 0.11);
-      --rust: #b8431c;
-      --cocoa: #4a2818;
+      --bg: #f4efe6;
+      --paper: #fbf8f3;
+      --paper-2: #ece4d5;
+      --ink: #171514;
+      --muted: #655e57;
+      --line: rgba(23, 21, 20, 0.11);
+      --rust: #c2451c;
+      --gold: #e8a838;
       --wa: #1ea853;
       --veg: #1e8e4e;
       --nonveg: #b83227;
@@ -63,8 +59,8 @@
       top: 0;
       left: 0;
       width: 100%;
-      height: 2.5px;
-      background: rgba(24, 22, 21, 0.08);
+      height: 3px;
+      background: rgba(23, 21, 20, 0.08);
       z-index: 120;
     }
 
@@ -77,17 +73,17 @@
     /* Header */
     header {
       position: sticky;
-      top: 2.5px;
+      top: 3px;
       z-index: 70;
-      background: rgba(243, 238, 228, 0.88);
+      background: rgba(244, 239, 230, 0.9);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--line);
     }
 
     .nav {
-      max-width: 1140px;
+      max-width: 1180px;
       margin: 0 auto;
-      padding: 14px 22px;
+      padding: 13px 22px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -168,52 +164,87 @@
     }
 
     .wrap {
-      max-width: 1140px;
+      max-width: 1180px;
       margin: 0 auto;
       padding: 0 22px;
     }
 
-    /* Hero + Continuous Ribbon Motion (Studio Arva inspired) */
-    .story-hero {
-      padding: 56px 0 64px;
-      display: grid;
-      grid-template-columns: 1.05fr 0.95fr;
-      gap: 36px;
+    /* Full-Width Immersive Hero with 4s Auto-Changing Realistic Food Background */
+    .hero-banner {
+      position: relative;
+      min-height: 82vh;
+      display: flex;
       align-items: center;
+      overflow: hidden;
+      background: #141210;
+      color: #faf7f2;
     }
 
-    @media (max-width: 900px) {
-      .story-hero {
-        grid-template-columns: 1fr;
-        padding-top: 34px;
-        gap: 26px;
-      }
+    .hero-bg-slide {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center center;
+      opacity: 0;
+      transform: scale(1.03);
+      transition: opacity 1.1s ease-in-out, transform 6s ease-out;
     }
 
-    .eyebrow {
-      font-size: 11px;
+    .hero-bg-slide.active {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .hero-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        95deg,
+        rgba(15, 13, 12, 0.88) 0%,
+        rgba(15, 13, 12, 0.64) 52%,
+        rgba(15, 13, 12, 0.35) 100%
+      );
+      z-index: 1;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 1180px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 56px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 28px;
+    }
+
+    .hero-eyebrow {
+      font-size: 11.5px;
       text-transform: uppercase;
-      letter-spacing: 0.14em;
-      color: var(--rust);
+      letter-spacing: 0.16em;
+      color: var(--gold);
       display: block;
       margin-bottom: 12px;
     }
 
-    h1 {
-      font-size: clamp(46px, 6.4vw, 76px);
-      line-height: 0.96;
+    .hero-content h1 {
+      font-size: clamp(44px, 6.4vw, 76px);
+      line-height: 0.97;
+      max-width: 680px;
       margin-bottom: 16px;
     }
 
-    h1 em {
+    .hero-content h1 em {
+      color: var(--gold);
       font-style: italic;
-      color: var(--rust);
     }
 
-    .hero-desc {
-      font-size: 15px;
-      color: var(--muted);
-      max-width: 490px;
+    .hero-subtext {
+      font-size: 15.5px;
+      color: rgba(250, 247, 242, 0.84);
+      max-width: 540px;
       margin-bottom: 24px;
     }
 
@@ -225,10 +256,11 @@
     }
 
     .dish-choice {
-      background: var(--paper);
-      border: 1px solid var(--line);
-      color: var(--muted);
-      padding: 7px 13px;
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #f3eee4;
+      padding: 8px 14px;
       border-radius: 999px;
       font-size: 12px;
       font-weight: 500;
@@ -237,9 +269,9 @@
     }
 
     .dish-choice.active {
-      background: var(--ink);
-      border-color: var(--ink);
-      color: var(--paper);
+      background: var(--rust);
+      border-color: var(--rust);
+      color: #fff;
     }
 
     .hero-actions {
@@ -250,161 +282,69 @@
     }
 
     .hero-price {
-      font-size: 34px;
-      color: var(--ink);
-      margin-right: 4px;
+      font-size: 36px;
+      color: var(--gold);
     }
 
-    .btn-dark {
-      background: var(--ink);
-      color: var(--paper);
+    .btn-gold {
+      background: var(--rust);
+      color: #fff;
       border: none;
-      padding: 11px 20px;
+      padding: 12px 22px;
       border-radius: 10px;
-      font-size: 13px;
+      font-size: 13.5px;
       font-weight: 600;
       cursor: pointer;
     }
 
-    .btn-light {
-      background: var(--paper);
-      color: var(--ink);
-      border: 1px solid var(--line);
-      padding: 11px 16px;
+    .btn-glass {
+      background: rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(8px);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      padding: 12px 18px;
       border-radius: 10px;
-      font-size: 13px;
+      font-size: 13.5px;
       font-weight: 500;
       text-decoration: none;
     }
 
-    /* Smooth Ribbon Canvas */
-    .ribbon-canvas {
-      position: relative;
-      background: var(--paper);
-      border: 1px solid var(--line);
-      border-radius: 24px;
-      padding: 24px;
-      min-height: 430px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-
-    .ribbon-svg {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-    }
-
-    .ribbon-stroke {
-      fill: none;
-      stroke: var(--cocoa);
-      stroke-width: 4;
-      stroke-linecap: round;
-      opacity: 0.28;
-    }
-
-    .canvas-top {
-      position: relative;
-      z-index: 2;
+    .hero-bottom-strip {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 11px;
-      color: var(--muted);
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255, 255, 255, 0.16);
+      font-size: 12px;
+      color: rgba(250, 247, 242, 0.8);
     }
 
-    .floating-plate {
-      position: relative;
-      z-index: 2;
-      max-width: 360px;
-      width: 100%;
-      margin: 14px auto;
-      background: #fff;
-      border: 1px solid var(--line);
-      border-radius: 18px;
-      overflow: hidden;
-      box-shadow: 0 18px 40px rgba(24, 22, 21, 0.08);
-    }
-
-    .floating-plate img {
-      width: 100%;
-      height: 210px;
-      object-fit: cover;
-      display: block;
-    }
-
-    .floating-caption {
-      padding: 12px 15px;
+    .slide-dots {
       display: flex;
-      justify-content: space-between;
+      gap: 7px;
       align-items: center;
     }
 
-    .canvas-bottom {
-      position: relative;
-      z-index: 2;
-      font-size: 13px;
-      color: var(--muted);
-      border-top: 1px solid var(--line);
-      padding-top: 12px;
+    .slide-dot {
+      width: 24px;
+      height: 3px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.28);
+      border: none;
+      cursor: pointer;
+      transition: 0.25s;
     }
 
-    /* Editorial Scroll Notes (Clean 4-column strip) */
-    .editorial-notes {
-      padding: 36px 0 56px;
-      border-top: 1px solid var(--line);
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 20px;
+    .slide-dot.active {
+      background: var(--gold);
+      width: 38px;
     }
 
-    @media (max-width: 860px) {
-      .editorial-notes {
-        grid-template-columns: repeat(2, 1fr);
-      }
-    }
-
-    @media (max-width: 500px) {
-      .editorial-notes {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .note-item {
-      padding-top: 12px;
-      border-top: 1.5px solid transparent;
-      transition: border-color 0.25s ease;
-    }
-
-    .note-item.active {
-      border-top-color: var(--rust);
-    }
-
-    .note-item span {
-      font-size: 11px;
-      color: var(--rust);
-      display: block;
-      margin-bottom: 4px;
-    }
-
-    .note-item h3 {
-      font-size: 22px;
-      margin-bottom: 4px;
-    }
-
-    .note-item p {
-      font-size: 13px;
-      color: var(--muted);
-    }
-
-    /* Full Segregated Menu */
-    .menu-section {
-      padding: 56px 0 32px;
-      border-top: 1px solid var(--line);
+    /* Live Kitchen Making Showcase (Replaces awkward 4 text columns) */
+    .kitchen-reel-sec {
+      padding: 58px 0 62px;
     }
 
     .sec-header {
@@ -413,12 +353,144 @@
       align-items: flex-end;
       flex-wrap: wrap;
       gap: 14px;
-      margin-bottom: 20px;
+      margin-bottom: 24px;
+    }
+
+    .eyebrow {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--rust);
+      display: block;
+      margin-bottom: 8px;
     }
 
     .sec-header h2 {
-      font-size: clamp(34px, 4.6vw, 52px);
-      line-height: 1;
+      font-size: clamp(34px, 4.6vw, 50px);
+      line-height: 1.02;
+    }
+
+    .making-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 22px;
+      align-items: stretch;
+    }
+
+    @media (max-width: 880px) {
+      .making-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .making-stage {
+      position: relative;
+      border-radius: 22px;
+      overflow: hidden;
+      background: #161412;
+      min-height: 390px;
+      border: 1px solid var(--line);
+    }
+
+    .making-stage img,
+    .making-stage video {
+      width: 100%;
+      height: 100%;
+      min-height: 390px;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+      transition: transform 4.5s ease;
+    }
+
+    .making-stage.zooming img {
+      transform: scale(1.06);
+    }
+
+    .making-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(14, 12, 11, 0.9) 8%, rgba(14, 12, 11, 0.1) 60%);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      color: #faf7f2;
+    }
+
+    .live-pill {
+      align-self: flex-start;
+      background: rgba(14, 12, 11, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 11px;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .pulse-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #ff5722;
+      box-shadow: 0 0 8px #ff5722;
+    }
+
+    .making-steps-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      justify-content: space-between;
+    }
+
+    .making-step-btn {
+      text-align: left;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 14px 16px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .making-step-btn.active {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: var(--paper);
+    }
+
+    .making-step-btn small {
+      display: block;
+      font-size: 10.5px;
+      color: var(--rust);
+      margin-bottom: 3px;
+    }
+
+    .making-step-btn.active small {
+      color: var(--gold);
+    }
+
+    .making-step-btn strong {
+      font-size: 15px;
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .making-step-btn span {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .making-step-btn.active span {
+      color: rgba(250, 247, 242, 0.75);
+    }
+
+    /* Full Segregated Menu */
+    .menu-section {
+      padding: 56px 0 32px;
+      border-top: 1px solid var(--line);
     }
 
     .jump-nav {
@@ -435,9 +507,10 @@
       color: var(--muted);
       background: var(--paper);
       border: 1px solid var(--line);
-      padding: 6px 14px;
+      padding: 7px 15px;
       border-radius: 999px;
       white-space: nowrap;
+      font-weight: 500;
     }
 
     .jump-pill:hover {
@@ -446,7 +519,7 @@
     }
 
     .cat-group {
-      margin-bottom: 44px;
+      margin-bottom: 46px;
     }
 
     .cat-bar {
@@ -461,7 +534,7 @@
     }
 
     .cat-bar h3 {
-      font-size: 30px;
+      font-size: 32px;
     }
 
     .cat-bar span {
@@ -471,7 +544,7 @@
 
     .grid-cards {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
       gap: 18px;
     }
 
@@ -484,23 +557,28 @@
       flex-direction: column;
     }
 
+    /* Well-framed, zoomed-out image container so full glasses, burgers, fries & platters show cleanly */
     .card-media {
       position: relative;
-      height: 170px;
+      aspect-ratio: 4 / 3;
+      width: 100%;
       background: var(--paper-2);
+      overflow: hidden;
     }
 
     .card-media img {
       width: 100%;
       height: 100%;
       object-fit: cover;
+      object-position: center center;
+      display: block;
     }
 
     .diet-pill {
       position: absolute;
       top: 10px;
       left: 10px;
-      background: rgba(250, 247, 242, 0.92);
+      background: rgba(251, 248, 243, 0.94);
       border: 1px solid var(--line);
       padding: 3px 9px;
       border-radius: 999px;
@@ -635,11 +713,22 @@
       justify-content: center;
     }
 
+    .btn-light {
+      background: var(--paper-2);
+      color: var(--ink);
+      border: 1px solid var(--line);
+      padding: 11px 16px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
     /* Drawer */
     .drawer-bg {
       position: fixed;
       inset: 0;
-      background: rgba(24, 22, 21, 0.45);
+      background: rgba(23, 21, 20, 0.45);
       z-index: 95;
       display: none;
       justify-content: flex-end;
@@ -725,7 +814,8 @@
       <a href="#" class="brand serif">Tandoor <em>Lab</em></a>
 
       <nav class="nav-links">
-        <a href="#story">Story</a>
+        <a href="#top-hero">Home</a>
+        <a href="#live-making">Live Kitchen</a>
         <a href="#menu">Full Menu</a>
         <a href="#qr-box">QR Scan</a>
         <a href="#wa-box">WhatsApp</a>
@@ -740,73 +830,59 @@
     </div>
   </header>
 
-  <main class="wrap">
-    <!-- Hero + Continuous Ribbon Ride -->
-    <section class="story-hero" id="story">
+  <!-- Full-Screen Hero with 4-Second Auto-Rotating Food Backgrounds -->
+  <section class="hero-banner" id="top-hero">
+    <div id="heroSlidesContainer"></div>
+    <div class="hero-scrim"></div>
+
+    <div class="hero-content">
       <div>
-        <span class="eyebrow mono">TANDOOR LAB • EDITORIAL KITCHEN &amp; MENU</span>
-        <h1 class="serif">Plates that ride along <em>every scroll</em>.</h1>
-        <p class="hero-desc">
-          A calm, tactile Indian dining menu with warm spice notes, complete course sections, table QR access, and instant WhatsApp ordering.
+        <span class="hero-eyebrow mono" id="heroCatTag">PLATTERS • FRESH OFF THE COAL</span>
+        <h1 class="serif">Crafted on live flame, served <em>fresh</em> to your table.</h1>
+        <p class="hero-subtext" id="heroDesc">
+          Assorted chicken tikka, malai bites &amp; seekh kebab served with mint chutney and crisp onions.
         </p>
 
         <div class="dish-selector" id="heroChoices"></div>
 
         <div class="hero-actions">
           <span class="hero-price serif" id="heroPrice">₹199</span>
-          <button class="btn-dark" id="heroAddBtn">+ Add to Tray</button>
-          <a href="#menu" class="btn-light">Browse Menu</a>
+          <button class="btn-gold" id="heroAddBtn">+ Add to Tray</button>
+          <a href="#menu" class="btn-glass">Explore Full Menu ↓</a>
         </div>
       </div>
 
-      <div class="ribbon-canvas" id="ribbonStage">
-        <svg class="ribbon-svg" viewBox="0 0 500 420" preserveAspectRatio="none">
-          <path class="ribbon-stroke" d="M -20 90 C 130 30, 220 230, 340 160 S 470 280, 520 350" />
-        </svg>
+      <div class="hero-bottom-strip">
+        <span class="mono" id="heroCaptionLine">NOW SHOWING • TANDOOR LAB GRILL PLATTER (₹199)</span>
+        <div class="slide-dots" id="heroDots"></div>
+      </div>
+    </div>
+  </section>
 
-        <div class="canvas-top mono">
-          <span id="heroCategoryLabel">PLATTERS</span>
-          <span id="heroPrepLabel">16 MINS</span>
+  <main class="wrap">
+    <!-- Live Kitchen Making & Process Reel (Auto-changing every 4 seconds) -->
+    <section class="kitchen-reel-sec" id="live-making">
+      <div class="sec-header">
+        <div>
+          <span class="eyebrow mono">LIVE KITCHEN MAKING</span>
+          <h2 class="serif">Watch how every dish comes together.</h2>
         </div>
+        <span class="mono" style="font-size: 11.5px; color: var(--muted);">AUTO-PLAYING MAKING STAGES</span>
+      </div>
 
-        <div class="floating-plate" id="floatingPlate">
-          <img id="heroImg" src="" alt="Featured Dish">
-          <div class="floating-caption">
+      <div class="making-grid">
+        <div class="making-stage zooming" id="makingStage">
+          <img id="makingImg" src="" alt="Kitchen Making Process">
+          <div class="making-overlay">
+            <span class="live-pill mono"><span class="pulse-dot"></span> <span id="makingBadge">STAGE 01 • MARINATION</span></span>
             <div>
-              <div class="mono" style="font-size: 10px; color: var(--rust);" id="heroDietText">NON-VEG</div>
-              <strong style="font-size: 15px;" id="heroName">Tandoor Lab Grill Platter</strong>
+              <h3 class="serif" style="font-size: 32px; line-height: 1.05; margin-bottom: 4px;" id="makingTitle">Spiced Curd &amp; Herb Marination</h3>
+              <p style="font-size: 13.5px; color: rgba(250, 247, 242, 0.85);" id="makingDesc">Fresh cuts rested in hung curd, roasted cumin, ginger-garlic &amp; mustard oil before hitting the fire.</p>
             </div>
-            <span class="serif" style="font-size: 22px;" id="heroCardPrice">₹199</span>
           </div>
         </div>
 
-        <div class="canvas-bottom" id="heroDesc">
-          Assorted chicken tikka, malai bites &amp; seekh kebab served with mint chutney and crisp onions.
-        </div>
-      </div>
-    </section>
-
-    <!-- 4 Scroll Beats -->
-    <section class="editorial-notes">
-      <div class="note-item active" id="note-0">
-        <span class="mono">01 / PREP</span>
-        <h3 class="serif">Spiced Marinade</h3>
-        <p>Freshly rested curd, roasted spices &amp; herbs.</p>
-      </div>
-      <div class="note-item" id="note-1">
-        <span class="mono">02 / FLAME</span>
-        <h3 class="serif">Charcoal &amp; Tawa</h3>
-        <p>Balanced sear for aroma and tender bite.</p>
-      </div>
-      <div class="note-item" id="note-2">
-        <span class="mono">03 / COURSES</span>
-        <h3 class="serif">Six Distinct Sections</h3>
-        <p>Starters, main course, platters, combos, desserts &amp; drinks.</p>
-      </div>
-      <div class="note-item" id="note-3">
-        <span class="mono">04 / ORDER</span>
-        <h3 class="serif">QR &amp; WhatsApp</h3>
-        <p>Scan at table and send clean order details in one tap.</p>
+        <div class="making-steps-list" id="makingStepsList"></div>
       </div>
     </section>
 
@@ -869,8 +945,8 @@
         </div>
 
         <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-          <button class="dish-choice active" id="optDine" onclick="pickMode('Dine-In', this)">Dine-In</button>
-          <button class="dish-choice" id="optTake" onclick="pickMode('Takeaway', this)">Takeaway</button>
+          <button class="dish-choice" style="background: var(--ink); color: var(--paper);" id="optDine" onclick="pickMode('Dine-In', this)">Dine-In</button>
+          <button class="dish-choice" style="background: var(--paper-2); color: var(--ink);" id="optTake" onclick="pickMode('Takeaway', this)">Takeaway</button>
           <select id="spiceOpt" onchange="updateWaText()" style="background: var(--paper-2); color: var(--ink); border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; font-size: 12px;">
             <option value="Mild">Spice: Mild</option>
             <option value="Medium" selected>Spice: Medium</option>
@@ -924,6 +1000,7 @@
   </div>
 
   <script>
+    // Well-framed, realistic food photography across all 6 categories
     const MENU_CATEGORIES = [
       {
         id: 'starters',
@@ -936,17 +1013,17 @@
             price: 119,
             prep: '12 mins',
             veg: true,
-            img: 'https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?auto=format&fit=crop&w=800&q=80',
-            desc: 'Spiced curd-marinated paneer roasted over coals with mint dip.'
+            img: 'https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?auto=format&fit=crop&w=900&q=80',
+            desc: 'Spiced curd-marinated paneer skewers roasted over coals with mint dip.'
           },
           {
             id: 'honey-chilli-potato',
-            name: 'Honey Chilli Potato',
+            name: 'Crispy Fries & Chilli Potato',
             price: 89,
             prep: '10 mins',
             veg: true,
-            img: 'https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?auto=format&fit=crop&w=800&q=80',
-            desc: 'Crisp potato strips tossed in sweet-chilli glaze & sesame.'
+            img: 'https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=900&q=80',
+            desc: 'Golden crispy potato fries tossed in sweet-chilli glaze & herbs.'
           },
           {
             id: 'angara-chicken-tikka',
@@ -954,17 +1031,17 @@
             price: 139,
             prep: '14 mins',
             veg: false,
-            img: 'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=800&q=80',
+            img: 'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=900&q=80',
             desc: 'Smoky grilled chicken chunks with lemon & sliced onions.'
           },
           {
             id: 'tandoori-burger',
-            name: 'Tandoori Chicken Burger',
+            name: 'Tandoori Burger & Fries',
             price: 99,
             prep: '10 mins',
             veg: false,
-            img: 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=800&q=80',
-            desc: 'Charcoal chicken patty, mint mayo & crunchy onions in toasted bun.'
+            img: 'https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?auto=format&fit=crop&w=900&q=80',
+            desc: 'Charcoal chicken burger served alongside crisp golden fries.'
           },
           {
             id: 'paneer-burger',
@@ -972,8 +1049,8 @@
             price: 69,
             prep: '9 mins',
             veg: true,
-            img: 'https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=80',
-            desc: 'Crisp paneer patty with tandoori sauce & soft bun.'
+            img: 'https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=900&q=80',
+            desc: 'Crisp paneer patty with tandoori sauce, lettuce & soft bun.'
           },
           {
             id: 'egg-roll',
@@ -981,7 +1058,7 @@
             price: 109,
             prep: '11 mins',
             veg: false,
-            img: 'https://images.unsplash.com/photo-1626700051175-6818013e1d4f?auto=format&fit=crop&w=800&q=80',
+            img: 'https://images.unsplash.com/photo-1626700051175-6818013e1d4f?auto=format&fit=crop&w=900&q=80',
             desc: 'Flaky laccha paratha with double egg, chicken tikka & chutney.'
           }
         ]
@@ -997,7 +1074,7 @@
             price: 119,
             prep: '12 mins',
             veg: true,
-            img: 'https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=800&q=80',
+            img: 'https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=900&q=80',
             desc: 'Slow-cooked black lentils finished with cream, butter & methi.'
           },
           {
@@ -1006,7 +1083,7 @@
             price: 169,
             prep: '15 mins',
             veg: false,
-            img: 'https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?auto=format&fit=crop&w=800&q=80',
+            img: 'https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?auto=format&fit=crop&w=900&q=80',
             desc: 'Tender charcoal chicken in rich tomato-cashew gravy.'
           },
           {
@@ -1015,7 +1092,7 @@
             price: 139,
             prep: '13 mins',
             veg: true,
-            img: 'https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=800&q=80',
+            img: 'https://images.unsplash.com/photo-1631452180519-c014fe946bc7?auto=format&fit=crop&w=900&q=80',
             desc: 'Soft paneer cubes in velvety spiced tomato-onion gravy.'
           },
           {
@@ -1024,7 +1101,7 @@
             price: 159,
             prep: '15 mins',
             veg: false,
-            img: 'https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=800&q=80',
+            img: 'https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=900&q=80',
             desc: 'Aromatic basmati rice layered with spiced chicken & raita.'
           },
           {
@@ -1033,7 +1110,7 @@
             price: 129,
             prep: '14 mins',
             veg: true,
-            img: 'https://images.unsplash.com/photo-1589302168068-964664d93dc0?auto=format&fit=crop&w=800&q=80',
+            img: 'https://images.unsplash.com/photo-1589302168068-964664d93dc0?auto=format&fit=crop&w=900&q=80',
             desc: 'Fragrant rice cooked with seasonal vegetables, herbs & raita.'
           }
         ]
@@ -1049,7 +1126,7 @@
             price: 149,
             prep: '15 mins',
             veg: true,
-            img: 'https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?auto=format&fit=crop&w=800&q=80',
+            img: 'https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?auto=format&fit=crop&w=900&q=80',
             desc: 'Grilled paneer tikka, spiced bites, mint dip & onion rings.'
           },
           {
@@ -1058,7 +1135,7 @@
             price: 199,
             prep: '16 mins',
             veg: false,
-            img: 'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=800&q=80',
+            img: 'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=900&q=80',
             desc: 'Chicken tikka, malai bites & seekh kebab with chutney & salad.'
           },
           {
@@ -1067,8 +1144,8 @@
             price: 249,
             prep: '18 mins',
             veg: false,
-            img: 'https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?auto=format&fit=crop&w=800&q=80',
-            desc: 'Generous mix of smoky tikka, rolls, dips & sides for sharing.'
+            img: 'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=900&q=80',
+            desc: 'Generous mix of smoky grill cuts, dips & sides meant for sharing.'
           }
         ]
       },
@@ -1083,17 +1160,17 @@
             price: 139,
             prep: '12 mins',
             veg: true,
-            img: 'https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=800&q=80',
+            img: 'https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=900&q=80',
             desc: 'Creamy dal makhani served with two hot butter naans.'
           },
           {
             id: 'burger-meal',
-            name: 'Tandoori Burger + Fries + Drink',
+            name: 'Tandoori Burger + Fries Meal',
             price: 149,
             prep: '11 mins',
             veg: false,
-            img: 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=800&q=80',
-            desc: 'Tandoori burger, crisp fries and a chilled drink.'
+            img: 'https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?auto=format&fit=crop&w=900&q=80',
+            desc: 'Tandoori burger paired with full golden fries & dip.'
           },
           {
             id: 'biryani-meal',
@@ -1101,7 +1178,7 @@
             price: 189,
             prep: '15 mins',
             veg: false,
-            img: 'https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=800&q=80',
+            img: 'https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=900&q=80',
             desc: 'Biryani bowl paired with two smoky tikka pieces & raita.'
           }
         ]
@@ -1117,17 +1194,17 @@
             price: 59,
             prep: '5 mins',
             veg: true,
-            img: 'https://images.unsplash.com/photo-1666190092159-3171cf0fbb12?auto=format&fit=crop&w=800&q=80',
+            img: 'https://images.unsplash.com/photo-1666190092159-3171cf0fbb12?auto=format&fit=crop&w=900&q=80',
             desc: 'Soft khoya dumplings in warm cardamom syrup.'
           },
           {
             id: 'kesar-kulfi',
-            name: 'Kesar Pista Kulfi Slice',
+            name: 'Kesar Pista Kulfi',
             price: 79,
             prep: '3 mins',
             veg: true,
-            img: 'https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=800&q=80',
-            desc: 'Chilled saffron & pistachio kulfi slice.'
+            img: 'https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=900&q=80',
+            desc: 'Chilled saffron & pistachio traditional kulfi.'
           },
           {
             id: 'fudge-brownie',
@@ -1135,7 +1212,7 @@
             price: 99,
             prep: '6 mins',
             veg: true,
-            img: 'https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=800&q=80',
+            img: 'https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=900&q=80',
             desc: 'Warm chocolate brownie topped with cocoa fudge.'
           }
         ]
@@ -1147,21 +1224,21 @@
         items: [
           {
             id: 'masala-cola',
-            name: 'Chilled Masala Cola',
+            name: 'Chilled Masala Cola Glass',
             price: 49,
             prep: '2 mins',
             veg: true,
-            img: 'https://images.unsplash.com/photo-1581636625402-29b2a704ef13?auto=format&fit=crop&w=800&q=80',
-            desc: 'Cold cola with roasted cumin, lemon & chatpata masala.'
+            img: 'https://images.unsplash.com/photo-1551024709-8f23befc6f87?auto=format&fit=crop&w=900&q=80',
+            desc: 'Full tall glass of ice-cold cola with roasted cumin & lemon.'
           },
           {
             id: 'nimbu-shikanji',
-            name: 'Fresh Nimbu Shikanji',
+            name: 'Fresh Mint Nimbu Shikanji',
             price: 59,
             prep: '3 mins',
             veg: true,
-            img: 'https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=800&q=80',
-            desc: 'Fresh lime, mint leaves, black salt & chilled soda or water.'
+            img: 'https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=900&q=80',
+            desc: 'Full glass of fresh lime, mint leaves, black salt & chilled soda.'
           },
           {
             id: 'sweet-lassi',
@@ -1169,48 +1246,127 @@
             price: 89,
             prep: '4 mins',
             veg: true,
-            img: 'https://images.unsplash.com/photo-1571091718767-18b5b1457add?auto=format&fit=crop&w=800&q=80',
-            desc: 'Chilled yogurt drink topped with thick cream & cardamom.'
+            img: 'https://images.unsplash.com/photo-1626200419199-391ae4be7a41?auto=format&fit=crop&w=900&q=80',
+            desc: 'Tall glass of chilled creamy yogurt lassi topped with malai & nuts.'
           }
         ]
       }
     ];
 
-    const FLAT_MENU = MENU_CATEGORIES.flatMap(g => g.items.map(i => ({ ...i, group: g.name })));
-    const FEATURED = ['lab-platter', 'butter-chicken', 'dal-naan-set', 'angara-chicken-tikka', 'gulab-jamun'];
+    const MAKING_STAGES = [
+      {
+        badge: 'STAGE 01 • SPICED MARINATION',
+        title: 'Hung Curd, Kashmiri Chilli & Herb Rest',
+        short: 'Fresh cuts rested in roasted spices & curd',
+        desc: 'Boneless tikka and paneer slabs rest in hung curd, roasted cumin, ginger-garlic and cold-pressed mustard oil for deep flavor.',
+        img: 'https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?auto=format&fit=crop&w=1100&q=80'
+      },
+      {
+        badge: 'STAGE 02 • LIVE CHARCOAL FLAME',
+        title: 'High-Heat Coal Sear & Butter Basting',
+        short: 'Live flame roasting for smoky char',
+        desc: 'Skewered meats and paneer sear over glowing charcoal, locking natural juices inside while building a smoky outer crust.',
+        img: 'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=1100&q=80'
+      },
+      {
+        badge: 'STAGE 03 • BURGER & ROLL ASSEMBLY',
+        title: 'Toasted Buns, Mint Mayo & Crispy Fries',
+        short: 'Hot layering with house sauces & sides',
+        desc: 'Butter-toasted buns are layered with mint-garlic mayo, charred patty, crunchy onions and served alongside hot golden fries.',
+        img: 'https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?auto=format&fit=crop&w=1100&q=80'
+      },
+      {
+        badge: 'STAGE 04 • SIMMER & TABLE SERVE',
+        title: 'Velvety Gravies, Hot Naan & Chilled Drinks',
+        short: 'Plated fresh to order for your table',
+        desc: 'Slow-simmered gravies finished with cream and butter arrive piping hot with tandoori naan and chilled glasses.',
+        img: 'https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?auto=format&fit=crop&w=1100&q=80'
+      }
+    ];
 
-    let currentFeatId = FEATURED[0];
+    const FLAT_MENU = MENU_CATEGORIES.flatMap(g => g.items.map(i => ({ ...i, group: g.name })));
+    const HERO_SLIDE_IDS = ['lab-platter', 'butter-chicken', 'tandoori-burger', 'dal-naan-set', 'sweet-lassi'];
+
+    let heroIdx = 0;
+    let makingIdx = 0;
     let orderMode = 'Dine-In';
     let tray = [];
 
-    function renderHeroChoices() {
-      const el = document.getElementById('heroChoices');
-      el.innerHTML = FEATURED.map(id => {
+    function initHeroSlideshow() {
+      const container = document.getElementById('heroSlidesContainer');
+      const dots = document.getElementById('heroDots');
+      const choices = document.getElementById('heroChoices');
+
+      container.innerHTML = HERO_SLIDE_IDS.map((id, i) => {
         const item = FLAT_MENU.find(m => m.id === id);
-        return `
-          <button class="dish-choice ${item.id === currentFeatId ? 'active' : ''}" onclick="setFeatured('${item.id}')">
-            ${item.name} • ₹${item.price}
-          </button>
-        `;
+        return `<div class="hero-bg-slide ${i === 0 ? 'active' : ''}" id="heroSlide-${i}" style="background-image: url('${item.img}');"></div>`;
       }).join('');
+
+      dots.innerHTML = HERO_SLIDE_IDS.map((_, i) => `
+        <button class="slide-dot ${i === 0 ? 'active' : ''}" id="heroDot-${i}" onclick="goHeroSlide(${i})" aria-label="Slide ${i + 1}"></button>
+      `).join('');
+
+      choices.innerHTML = HERO_SLIDE_IDS.map((id, i) => {
+        const item = FLAT_MENU.find(m => m.id === id);
+        return `<button class="dish-choice ${i === 0 ? 'active' : ''}" id="heroChoice-${i}" onclick="goHeroSlide(${i})">${item.name} • ₹${item.price}</button>`;
+      }).join('');
+
+      goHeroSlide(0);
+      setInterval(() => {
+        goHeroSlide((heroIdx + 1) % HERO_SLIDE_IDS.length);
+      }, 4000);
     }
 
-    function setFeatured(id) {
-      const item = FLAT_MENU.find(m => m.id === id);
+    function goHeroSlide(idx) {
+      heroIdx = idx;
+      const item = FLAT_MENU.find(m => m.id === HERO_SLIDE_IDS[idx]);
       if (!item) return;
-      currentFeatId = id;
 
-      document.getElementById('heroCategoryLabel').textContent = item.group.toUpperCase();
-      document.getElementById('heroPrepLabel').textContent = item.prep.toUpperCase();
-      document.getElementById('heroName').textContent = item.name;
-      document.getElementById('heroPrice').textContent = `₹${item.price}`;
-      document.getElementById('heroCardPrice').textContent = `₹${item.price}`;
-      document.getElementById('heroDietText').textContent = item.veg ? 'VEG' : 'NON-VEG';
+      HERO_SLIDE_IDS.forEach((_, i) => {
+        document.getElementById(`heroSlide-${i}`)?.classList.toggle('active', i === idx);
+        document.getElementById(`heroDot-${i}`)?.classList.toggle('active', i === idx);
+        document.getElementById(`heroChoice-${i}`)?.classList.toggle('active', i === idx);
+      });
+
+      document.getElementById('heroCatTag').textContent = `${item.group.toUpperCase()} • ${item.prep.toUpperCase()}`;
       document.getElementById('heroDesc').textContent = item.desc;
-      document.getElementById('heroImg').src = item.img;
+      document.getElementById('heroPrice').textContent = `₹${item.price}`;
+      document.getElementById('heroCaptionLine').textContent = `NOW SHOWING • ${item.name.toUpperCase()} (₹${item.price})`;
       document.getElementById('heroAddBtn').onclick = () => addItem(item.id);
+    }
 
-      renderHeroChoices();
+    function initMakingReel() {
+      const list = document.getElementById('makingStepsList');
+      list.innerHTML = MAKING_STAGES.map((st, i) => `
+        <button type="button" class="making-step-btn ${i === 0 ? 'active' : ''}" id="makeBtn-${i}" onclick="selectMakingStage(${i})">
+          <small class="mono">${st.badge}</small>
+          <strong>${st.title}</strong>
+          <span>${st.short}</span>
+        </button>
+      `).join('');
+
+      selectMakingStage(0);
+      setInterval(() => {
+        selectMakingStage((makingIdx + 1) % MAKING_STAGES.length);
+      }, 4200);
+    }
+
+    function selectMakingStage(idx) {
+      makingIdx = idx;
+      const st = MAKING_STAGES[idx];
+      MAKING_STAGES.forEach((_, i) => {
+        document.getElementById(`makeBtn-${i}`)?.classList.toggle('active', i === idx);
+      });
+
+      const stageEl = document.getElementById('makingStage');
+      stageEl.classList.remove('zooming');
+      void stageEl.offsetWidth;
+      stageEl.classList.add('zooming');
+
+      document.getElementById('makingImg').src = st.img;
+      document.getElementById('makingBadge').textContent = st.badge;
+      document.getElementById('makingTitle').textContent = st.title;
+      document.getElementById('makingDesc').textContent = st.desc;
     }
 
     function renderMenuGroups() {
@@ -1238,7 +1394,6 @@
                   <div class="card-foot">
                     <span class="card-price serif">₹${item.price}</span>
                     <div class="card-btns">
-                      <button class="btn-chip" onclick="setFeatured('${item.id}'); document.getElementById('story').scrollIntoView({behavior:'smooth'});">View</button>
                       <button class="btn-chip add" onclick="addItem('${item.id}')">+ Add</button>
                     </div>
                   </div>
@@ -1268,8 +1423,12 @@
 
     function pickMode(mode, btn) {
       orderMode = mode;
-      document.querySelectorAll('#optDine, #optTake').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
+      const dine = document.getElementById('optDine');
+      const take = document.getElementById('optTake');
+      dine.style.background = mode === 'Dine-In' ? 'var(--ink)' : 'var(--paper-2)';
+      dine.style.color = mode === 'Dine-In' ? 'var(--paper)' : 'var(--ink)';
+      take.style.background = mode === 'Takeaway' ? 'var(--ink)' : 'var(--paper-2)';
+      take.style.color = mode === 'Takeaway' ? 'var(--paper)' : 'var(--ink)';
       updateWaText();
     }
 
@@ -1368,7 +1527,7 @@
         1,0,1,1,0,1,0,
         1,1,1,0,1,1,1
       ];
-      grid.innerHTML = bits.map(b => `<div style="border-radius:2px; background:${b ? '#181615' : 'transparent'};"></div>`).join('');
+      grid.innerHTML = bits.map(b => `<div style="border-radius:2px; background:${b ? '#171514' : 'transparent'};"></div>`).join('');
     }
 
     function testQrJump() {
@@ -1378,40 +1537,15 @@
       setTimeout(() => { s.textContent = 'READY FOR SCAN'; }, 2000);
     }
 
-    // GSAP Scroll Motion
-    gsap.registerPlugin(ScrollTrigger);
-
     window.addEventListener('scroll', () => {
       const el = document.documentElement;
       const pct = (el.scrollTop / (el.scrollHeight - el.clientHeight || 1)) * 100;
       document.getElementById('progressBar').style.width = `${pct}%`;
     });
 
-    gsap.to('#floatingPlate', {
-      y: 24,
-      x: -8,
-      rotation: -1.5,
-      scrollTrigger: {
-        trigger: '.story-hero',
-        start: 'top top',
-        end: 'bottom top',
-        scrub: true
-      }
-    });
-
-    document.querySelectorAll('.note-item').forEach((item, idx) => {
-      ScrollTrigger.create({
-        trigger: item,
-        start: 'top 78%',
-        end: 'bottom 45%',
-        onEnter: () => {
-          document.querySelectorAll('.note-item').forEach((n, i) => n.classList.toggle('active', i === idx));
-        }
-      });
-    });
-
+    initHeroSlideshow();
+    initMakingReel();
     renderQr();
-    setFeatured(currentFeatId);
     renderMenuGroups();
     syncTray();
   </script>
