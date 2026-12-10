@@ -3,48 +3,31 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CHULHA &amp; CO. — Scroll Motion Kitchen &amp; Indian Menu</title>
+  <title>TANDOOR LAB — Motion Kitchen, Full Menu, QR &amp; WhatsApp Order</title>
 
-  <!-- Typography: Cormorant Garamond + Plus Jakarta Sans + Space Mono -->
+  <!-- Fresh Typography: Bricolage Grotesque + Inter + IBM Plex Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-  <!-- GSAP & ScrollTrigger -->
+  <!-- GSAP & ScrollTrigger for Continuous Ribbon & Motion Path -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 
   <style>
     :root {
-      --bg: #0b0a09;
-      --card: #151311;
-      --card-2: #1f1b17;
-      --border: rgba(255, 255, 255, 0.09);
-      --text: #f7f3ed;
-      --muted: #aba196;
-      --mood: #e85d24;
-      --mood-soft: rgba(232, 93, 36, 0.18);
-      --gold: #f2b749;
-      --herb: #34c77b;
-    }
-
-    /* Mood Themes (Rebar-inspired flavour shift) */
-    body[data-mood="tandoor"] {
-      --mood: #e85d24;
-      --mood-soft: rgba(232, 93, 36, 0.2);
-      --gold: #f2b749;
-    }
-
-    body[data-mood="malai"] {
-      --mood: #d99b38;
-      --mood-soft: rgba(217, 155, 56, 0.2);
-      --gold: #f7d388;
-    }
-
-    body[data-mood="dum"] {
-      --mood: #d63b2f;
-      --mood-soft: rgba(214, 59, 47, 0.22);
-      --gold: #f5b041;
+      --bg: #0a0908;
+      --surface: #141210;
+      --surface-elevated: #1c1916;
+      --border: rgba(255, 255, 255, 0.085);
+      --text: #f7f4ef;
+      --muted: #a69d92;
+      --accent: #ef5a24;
+      --accent-soft: rgba(239, 90, 36, 0.16);
+      --gold: #f5b942;
+      --whatsapp: #25d366;
+      --veg: #2ecc71;
+      --nonveg: #e74c3c;
     }
 
     * {
@@ -60,23 +43,22 @@
     body {
       background: var(--bg);
       color: var(--text);
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      overflow-x: hidden;
+      font-family: 'Inter', sans-serif;
       line-height: 1.55;
-      transition: background 0.35s ease;
+      overflow-x: hidden;
     }
 
-    .serif {
-      font-family: 'Cormorant Garamond', serif;
-      letter-spacing: -0.01em;
+    h1, h2, h3, .display {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      letter-spacing: -0.025em;
     }
 
     .mono {
-      font-family: 'Space Mono', monospace;
+      font-family: 'IBM Plex Mono', monospace;
     }
 
-    /* Top Scroll Progress */
-    .scroll-bar {
+    /* Top Progress Bar */
+    .top-progress {
       position: fixed;
       top: 0;
       left: 0;
@@ -86,173 +68,152 @@
       z-index: 120;
     }
 
-    .scroll-bar-fill {
+    .top-progress-bar {
       height: 100%;
       width: 0%;
-      background: linear-gradient(90deg, var(--gold), var(--mood));
+      background: linear-gradient(90deg, var(--gold), var(--accent));
     }
 
-    /* Continuous Scroll Motion Track (Nutella ribbon / Rebar arc feel) */
-    .scroll-path-rail {
-      position: fixed;
-      right: 14px;
-      top: 50%;
-      transform: translateY(-50%);
-      z-index: 45;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 8px;
-      pointer-events: none;
-    }
-
-    @media (max-width: 640px) {
-      .scroll-path-rail {
-        display: none;
-      }
-    }
-
-    .path-line {
-      width: 2px;
-      height: 120px;
-      background: rgba(255, 255, 255, 0.12);
-      position: relative;
-      border-radius: 99px;
-      overflow: hidden;
-    }
-
-    .path-line-progress {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 0%;
-      background: var(--mood);
-    }
-
-    .path-orb {
-      width: 12px;
-      height: 12px;
-      border-radius: 50%;
-      background: var(--gold);
-      box-shadow: 0 0 14px var(--mood);
-    }
-
-    /* Header */
+    /* Navigation */
     header {
       position: sticky;
       top: 3px;
-      z-index: 60;
-      backdrop-filter: blur(14px);
-      background: rgba(11, 10, 9, 0.85);
+      z-index: 70;
+      background: rgba(10, 9, 8, 0.86);
+      backdrop-filter: blur(16px);
       border-bottom: 1px solid var(--border);
     }
 
-    .nav {
-      max-width: 1140px;
+    .nav-inner {
+      max-width: 1200px;
       margin: 0 auto;
       padding: 13px 20px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 14px;
       flex-wrap: wrap;
     }
 
-    .brand-link {
-      font-size: 25px;
-      font-weight: 700;
-      color: var(--text);
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
       text-decoration: none;
-    }
-
-    .brand-link span {
-      color: var(--mood);
-      font-style: italic;
-    }
-
-    .mode-switch {
-      display: inline-flex;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 3px;
-    }
-
-    .mode-btn {
-      background: transparent;
-      border: none;
-      color: var(--muted);
-      font-size: 11.5px;
-      font-weight: 600;
-      padding: 5px 11px;
-      border-radius: 999px;
-      cursor: pointer;
-    }
-
-    .mode-btn.active {
-      background: var(--card-2);
       color: var(--text);
     }
 
-    .nav-actions {
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent), #9e2a08);
+      display: grid;
+      place-items: center;
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-weight: 800;
+      font-size: 15px;
+      color: #fff;
+    }
+
+    .brand-name {
+      font-weight: 800;
+      font-size: 18px;
+      line-height: 1;
+    }
+
+    .brand-tag {
+      font-size: 10.5px;
+      color: var(--muted);
+      display: block;
+      margin-top: 2px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      font-size: 13px;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    @media (max-width: 780px) {
+      .nav-links {
+        display: none;
+      }
+    }
+
+    .nav-cta-group {
       display: flex;
       align-items: center;
       gap: 8px;
     }
 
-    .qr-btn {
-      background: var(--card);
-      color: var(--text);
-      border: 1px solid var(--border);
-      padding: 7px 12px;
+    .btn-wa-pill {
+      background: rgba(37, 211, 102, 0.14);
+      border: 1px solid rgba(37, 211, 102, 0.35);
+      color: #6df29d;
+      padding: 7px 13px;
       border-radius: 999px;
-      font-size: 11.5px;
+      font-size: 12px;
       font-weight: 600;
-      cursor: pointer;
+      text-decoration: none;
     }
 
-    .tray-btn {
+    .btn-tray {
       background: var(--text);
-      color: #0b0a09;
+      color: #0a0908;
       border: none;
       padding: 8px 14px;
       border-radius: 999px;
       font-weight: 700;
-      font-size: 12px;
+      font-size: 12.5px;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 7px;
     }
 
-    .tray-badge {
-      background: var(--mood);
+    .tray-count {
+      background: var(--accent);
       color: #fff;
       font-size: 11px;
       padding: 1px 7px;
       border-radius: 999px;
     }
 
-    .wrap {
-      max-width: 1140px;
+    .container {
+      max-width: 1200px;
       margin: 0 auto;
       padding: 0 20px;
     }
 
-    /* Hero */
-    .hero {
-      padding: 38px 0 34px;
+    /* Hero + Continuous Scroll Ribbon Motion Stage */
+    .motion-story-band {
+      padding: 40px 0 56px;
+      position: relative;
+    }
+
+    .hero-top {
       display: grid;
       grid-template-columns: 1.05fr 0.95fr;
       gap: 28px;
       align-items: center;
     }
 
-    @media (max-width: 900px) {
-      .hero {
+    @media (max-width: 920px) {
+      .hero-top {
         grid-template-columns: 1fr;
-        padding-top: 22px;
       }
     }
 
@@ -261,38 +222,37 @@
       text-transform: uppercase;
       letter-spacing: 0.14em;
       color: var(--gold);
-      margin-bottom: 10px;
       display: block;
+      margin-bottom: 10px;
     }
 
     h1 {
-      font-size: clamp(40px, 5.8vw, 68px);
-      line-height: 0.98;
-      font-weight: 700;
+      font-size: clamp(38px, 5.6vw, 66px);
+      line-height: 1.0;
+      font-weight: 800;
       margin-bottom: 14px;
     }
 
-    h1 em {
-      color: var(--mood);
-      font-style: italic;
+    h1 span {
+      color: var(--accent);
     }
 
-    .lead {
+    .hero-sub {
       color: var(--muted);
-      font-size: 14.5px;
-      max-width: 520px;
-      margin-bottom: 18px;
+      font-size: 15px;
+      max-width: 530px;
+      margin-bottom: 20px;
     }
 
-    .dish-tabs {
+    .dish-pill-bar {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      margin-bottom: 18px;
+      margin-bottom: 20px;
     }
 
-    .dish-tab {
-      background: var(--card);
+    .dish-pill {
+      background: var(--surface);
       border: 1px solid var(--border);
       color: var(--muted);
       padding: 8px 13px;
@@ -303,302 +263,290 @@
       transition: 0.2s;
     }
 
-    .dish-tab.active {
-      background: var(--mood);
-      border-color: var(--mood);
+    .dish-pill.active {
+      background: var(--accent);
+      border-color: var(--accent);
       color: #fff;
-      box-shadow: 0 8px 24px var(--mood-soft);
+      box-shadow: 0 8px 24px var(--accent-soft);
     }
 
-    .hero-buy-bar {
+    .hero-price-row {
       display: flex;
       align-items: center;
       gap: 12px;
       flex-wrap: wrap;
-      margin-bottom: 18px;
     }
 
     .hero-price {
       font-size: 32px;
-      font-weight: 700;
+      font-weight: 800;
       color: var(--gold);
+      font-family: 'Bricolage Grotesque', sans-serif;
     }
 
-    .spice-select {
-      background: var(--card);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px 12px;
-      font-size: 12.5px;
-      cursor: pointer;
-    }
-
-    .btn-main {
-      background: var(--mood);
+    .btn-primary {
+      background: var(--accent);
       color: #fff;
       border: none;
       padding: 11px 20px;
-      border-radius: 11px;
+      border-radius: 12px;
       font-weight: 700;
       font-size: 13px;
       cursor: pointer;
     }
 
-    .btn-sec {
-      background: var(--card-2);
+    .btn-outline {
+      background: var(--surface-elevated);
       color: var(--text);
       border: 1px solid var(--border);
       padding: 11px 16px;
-      border-radius: 11px;
+      border-radius: 12px;
       font-weight: 600;
       font-size: 13px;
       text-decoration: none;
     }
 
-    /* Interactive Layers */
-    .layers-title {
-      font-size: 11px;
-      color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      margin-bottom: 8px;
-    }
-
-    .layers-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 9px;
-    }
-
-    @media (max-width: 560px) {
-      .layers-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .layer-btn {
-      text-align: left;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 13px;
-      padding: 10px 12px;
-      color: var(--text);
-      cursor: pointer;
-      transition: border-color 0.2s, background 0.2s;
-    }
-
-    .layer-btn:hover,
-    .layer-btn.picked {
-      border-color: var(--gold);
-      background: var(--card-2);
-    }
-
-    .layer-btn small {
-      display: block;
-      font-size: 10.5px;
-      color: var(--gold);
-      margin-bottom: 2px;
-    }
-
-    .layer-btn strong {
-      font-size: 12.5px;
-      display: block;
-    }
-
-    .layer-btn em {
-      font-style: normal;
-      font-size: 11px;
-      color: var(--muted);
-    }
-
-    /* Visual Stage */
-    .visual-box {
+    /* Ribbon + Dish Motion Frame (Nutella ribbon / Rebar continuous scroll reference) */
+    .ribbon-stage {
       position: relative;
       border-radius: 24px;
       overflow: hidden;
       border: 1px solid var(--border);
-      background: var(--card);
-      min-height: 430px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
-    }
-
-    .visual-box img {
-      width: 100%;
-      height: 430px;
-      object-fit: cover;
-      display: block;
-    }
-
-    .visual-overlay {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(to top, rgba(11, 10, 9, 0.94) 5%, rgba(11, 10, 9, 0.12) 65%);
+      background: radial-gradient(circle at 75% 20%, rgba(239, 90, 36, 0.22), #12100e 70%);
+      min-height: 410px;
       padding: 20px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
     }
 
-    .mood-pill {
+    .ribbon-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .ribbon-path {
+      fill: none;
+      stroke: var(--gold);
+      stroke-width: 3.5;
+      stroke-linecap: round;
+      opacity: 0.72;
+    }
+
+    .stage-header-badge {
+      position: relative;
+      z-index: 2;
       align-self: flex-start;
-      background: rgba(11, 10, 9, 0.78);
-      backdrop-filter: blur(8px);
+      background: rgba(10, 9, 8, 0.82);
       border: 1px solid var(--border);
-      color: var(--gold);
-      padding: 5px 11px;
+      padding: 6px 12px;
       border-radius: 999px;
       font-size: 11px;
+      color: var(--gold);
     }
 
-    .visual-bottom {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      gap: 12px;
-    }
-
-    /* Live Kitchen Scroll Section */
-    .kitchen-sec {
-      padding: 64px 0;
-      border-top: 1px solid var(--border);
-    }
-
-    .sec-head {
-      margin-bottom: 28px;
-    }
-
-    .sec-head h2 {
-      font-size: clamp(30px, 4.4vw, 46px);
-      line-height: 1.05;
-    }
-
-    .kitchen-layout {
-      display: grid;
-      grid-template-columns: 0.92fr 1.08fr;
-      gap: 26px;
-      align-items: start;
-    }
-
-    @media (max-width: 880px) {
-      .kitchen-layout {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .kitchen-sticky {
-      position: sticky;
-      top: 82px;
-      border-radius: 22px;
-      overflow: hidden;
-      border: 1px solid var(--border);
-      background: var(--card);
-    }
-
-    @media (max-width: 880px) {
-      .kitchen-sticky {
-        position: relative;
-        top: 0;
-      }
-    }
-
-    .kitchen-sticky img {
+    .rider-dish-card {
+      position: relative;
+      z-index: 2;
+      margin: 14px auto;
       width: 100%;
-      height: 330px;
+      max-width: 390px;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+      background: var(--surface);
+    }
+
+    .rider-dish-card img {
+      width: 100%;
+      height: 215px;
       object-fit: cover;
       display: block;
     }
 
-    .kitchen-meta {
-      padding: 15px 18px;
-      background: var(--card-2);
-      border-top: 1px solid var(--border);
+    .rider-dish-info {
+      padding: 12px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(20, 18, 16, 0.96);
     }
 
-    .stage-list {
-      display: flex;
-      flex-direction: column;
+    .stage-bottom-note {
+      position: relative;
+      z-index: 2;
+      font-size: 12px;
+      color: var(--muted);
+      background: rgba(10, 9, 8, 0.78);
+      border: 1px solid var(--border);
+      padding: 10px 14px;
+      border-radius: 14px;
+    }
+
+    /* Scroll Beats Strip (Moves & Highlights Continuously with Scroll) */
+    .scroll-beats {
+      margin-top: 26px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
       gap: 12px;
     }
 
-    .stage-item {
-      background: var(--card);
+    @media (max-width: 860px) {
+      .scroll-beats {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 480px) {
+      .scroll-beats {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .beat-card {
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 17px;
-      padding: 17px 19px;
-      cursor: pointer;
-      transition: 0.25s ease;
+      border-radius: 16px;
+      padding: 14px;
+      transition: border-color 0.25s, transform 0.25s;
     }
 
-    .stage-item.active {
-      background: var(--card-2);
-      border-color: var(--mood);
-      transform: translateX(5px);
+    .beat-card.active {
+      border-color: var(--accent);
+      background: var(--surface-elevated);
+      transform: translateY(-3px);
     }
 
-    .stage-top {
-      display: flex;
-      justify-content: space-between;
+    .beat-num {
       font-size: 11px;
       color: var(--gold);
-      margin-bottom: 5px;
+      margin-bottom: 4px;
+      display: block;
     }
 
-    .stage-item h3 {
-      font-size: 18px;
+    .beat-card h3 {
+      font-size: 15px;
       margin-bottom: 4px;
     }
 
-    .stage-item p {
-      font-size: 13px;
+    .beat-card p {
+      font-size: 12px;
       color: var(--muted);
     }
 
-    /* Menu Cards */
-    .menu-sec {
-      padding: 58px 0 84px;
+    /* Full Segregated Menu Sections */
+    .menu-wrapper {
+      padding: 48px 0 24px;
       border-top: 1px solid var(--border);
     }
 
-    .menu-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
-      gap: 18px;
+    .section-title-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 24px;
     }
 
-    .card {
-      background: var(--card);
+    .section-title-row h2 {
+      font-size: clamp(30px, 4.2vw, 44px);
+      line-height: 1.05;
+    }
+
+    .cat-jump-bar {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 28px;
+    }
+
+    .cat-jump {
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 20px;
+      color: var(--muted);
+      text-decoration: none;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .cat-jump:hover {
+      border-color: var(--accent);
+      color: var(--text);
+    }
+
+    .category-block {
+      margin-bottom: 42px;
+    }
+
+    .category-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+      margin-bottom: 16px;
+    }
+
+    .category-header h3 {
+      font-size: 24px;
+      color: var(--text);
+    }
+
+    .category-header span {
+      font-size: 11.5px;
+      color: var(--gold);
+    }
+
+    .items-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+      gap: 16px;
+    }
+
+    .menu-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
       overflow: hidden;
       display: flex;
       flex-direction: column;
     }
 
-    .card-img {
+    .menu-thumb {
       position: relative;
-      height: 180px;
+      height: 168px;
+      background: #1a1714;
     }
 
-    .card-img img {
+    .menu-thumb img {
       width: 100%;
       height: 100%;
       object-fit: cover;
     }
 
-    .diet-tag {
+    .diet-badge {
       position: absolute;
-      top: 11px;
-      left: 11px;
-      background: rgba(11, 10, 9, 0.85);
+      top: 10px;
+      left: 10px;
+      background: rgba(10, 9, 8, 0.86);
       border: 1px solid var(--border);
-      padding: 4px 9px;
+      padding: 4px 8px;
       border-radius: 999px;
       font-size: 10.5px;
     }
 
-    .card-body {
-      padding: 15px;
+    .menu-content {
+      padding: 14px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -606,18 +554,18 @@
       gap: 12px;
     }
 
-    .card-title {
-      font-size: 16.5px;
+    .menu-item-title {
+      font-size: 16px;
       font-weight: 700;
       margin-bottom: 4px;
     }
 
-    .card-desc {
-      font-size: 12.5px;
+    .menu-item-desc {
+      font-size: 12px;
       color: var(--muted);
     }
 
-    .card-foot {
+    .menu-item-foot {
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -625,19 +573,20 @@
       border-top: 1px solid var(--border);
     }
 
-    .card-price {
-      font-size: 19px;
-      font-weight: 700;
+    .menu-item-price {
+      font-size: 18px;
+      font-weight: 800;
       color: var(--gold);
+      font-family: 'Bricolage Grotesque', sans-serif;
     }
 
-    .mini-btns {
+    .card-btns {
       display: flex;
       gap: 6px;
     }
 
-    .mini-btn {
-      background: var(--card-2);
+    .btn-tiny {
+      background: var(--surface-elevated);
       color: var(--text);
       border: 1px solid var(--border);
       padding: 6px 10px;
@@ -647,38 +596,114 @@
       cursor: pointer;
     }
 
-    .mini-btn.go {
-      background: var(--mood);
-      border-color: var(--mood);
+    .btn-tiny.add {
+      background: var(--accent);
+      border-color: var(--accent);
       color: #fff;
     }
 
-    /* Drawer & Modal */
-    .overlay-bg {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.7);
-      z-index: 90;
-      display: none;
+    /* QR Scanner & WhatsApp Order Sections */
+    .utility-grid-sec {
+      padding: 44px 0 80px;
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+    }
+
+    @media (max-width: 860px) {
+      .utility-grid-sec {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .panel-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .qr-showcase {
+      display: flex;
+      gap: 18px;
       align-items: center;
-      justify-content: center;
+      flex-wrap: wrap;
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      border-radius: 16px;
       padding: 16px;
     }
 
-    .overlay-bg.drawer-mode {
-      justify-content: flex-end;
-      padding: 0;
+    .qr-matrix {
+      width: 126px;
+      height: 126px;
+      background: #fff;
+      border-radius: 12px;
+      padding: 8px;
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 2px;
+      flex-shrink: 0;
     }
 
-    .overlay-bg.open {
+    .scanner-line {
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--accent), transparent);
+      margin-top: 8px;
+    }
+
+    .wa-preview-box {
+      background: #0d1611;
+      border: 1px solid rgba(37, 211, 102, 0.28);
+      border-radius: 14px;
+      padding: 14px;
+      font-size: 12.5px;
+      color: #d8f5e2;
+      white-space: pre-line;
+      max-height: 185px;
+      overflow-y: auto;
+    }
+
+    .btn-wa {
+      background: var(--whatsapp);
+      color: #07130c;
+      border: none;
+      padding: 11px 16px;
+      border-radius: 11px;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+    }
+
+    /* Slide-out Order Drawer */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      z-index: 95;
+      display: none;
+      justify-content: flex-end;
+    }
+
+    .drawer-backdrop.open {
       display: flex;
     }
 
     .drawer {
       width: 100%;
-      max-width: 390px;
+      max-width: 400px;
       height: 100%;
-      background: var(--card);
+      background: var(--surface);
       border-left: 1px solid var(--border);
       padding: 20px;
       display: flex;
@@ -686,7 +711,7 @@
       justify-content: space-between;
     }
 
-    .drawer-items {
+    .drawer-list {
       flex: 1;
       overflow-y: auto;
       margin: 14px 0;
@@ -695,35 +720,34 @@
       gap: 10px;
     }
 
-    .tray-row {
-      background: var(--card-2);
+    .order-line {
+      background: var(--surface-elevated);
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 10px 12px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 8px;
       font-size: 12.5px;
     }
 
-    .qty-box {
+    .qty-controls {
       display: flex;
       align-items: center;
       gap: 6px;
     }
 
-    .qty-box button {
+    .qty-controls button {
       width: 24px;
       height: 24px;
       border-radius: 6px;
       border: 1px solid var(--border);
-      background: var(--card);
+      background: var(--surface);
       color: var(--text);
       cursor: pointer;
     }
 
-    .bill {
+    .summary-box {
       border-top: 1px solid var(--border);
       padding-top: 12px;
       font-size: 13px;
@@ -732,623 +756,689 @@
       gap: 6px;
     }
 
-    .bill-grand {
+    .summary-total {
       display: flex;
       justify-content: space-between;
       font-size: 18px;
-      font-weight: 700;
+      font-weight: 800;
       color: var(--gold);
       margin-top: 4px;
     }
-
-    .qr-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 22px;
-      max-width: 340px;
-      width: 100%;
-      text-align: center;
-    }
-
-    .qr-box {
-      width: 170px;
-      height: 170px;
-      margin: 14px auto;
-      border-radius: 14px;
-      background: #fff;
-      padding: 10px;
-      display: grid;
-      grid-template-columns: repeat(7, 1fr);
-      gap: 3px;
-    }
-
-    .qr-cell {
-      border-radius: 2px;
-    }
   </style>
 </head>
-<body data-mood="tandoor">
+<body>
 
-  <div class="scroll-bar">
-    <div class="scroll-bar-fill" id="scrollFill"></div>
-  </div>
-
-  <!-- Continuous Scroll Motion Track -->
-  <div class="scroll-path-rail" aria-hidden="true">
-    <span class="mono" style="font-size: 10px; color: var(--muted);">SCROLL</span>
-    <div class="path-line">
-      <div class="path-line-progress" id="railProgress"></div>
-    </div>
-    <div class="path-orb" id="railOrb"></div>
+  <div class="top-progress">
+    <div class="top-progress-bar" id="topBar"></div>
   </div>
 
   <header>
-    <div class="nav">
-      <a href="#" class="brand-link serif">Chulha<span>&amp;Co.</span></a>
+    <div class="nav-inner">
+      <a href="#" class="brand">
+        <div class="brand-mark">TL</div>
+        <div>
+          <span class="brand-name display">TANDOOR LAB</span>
+          <span class="brand-tag">Motion Kitchen • Full Menu • QR &amp; WhatsApp</span>
+        </div>
+      </a>
 
-      <div class="mode-switch">
-        <button class="mode-btn active" id="modeDine" onclick="setOrderMode('Dine-In', this)">Dine-In</button>
-        <button class="mode-btn" id="modeTake" onclick="setOrderMode('Takeaway', this)">Takeaway</button>
-      </div>
+      <nav class="nav-links">
+        <a href="#motion-stage">Motion Story</a>
+        <a href="#full-menu">Full Menu</a>
+        <a href="#qr-section">QR Scanner</a>
+        <a href="#whatsapp-section">WhatsApp Order</a>
+      </nav>
 
-      <div class="nav-actions">
-        <button class="qr-btn" onclick="openQrModal(true)">Table QR</button>
-        <button class="tray-btn" onclick="openTray(true)">
-          Tray <span class="tray-badge" id="trayCount">0</span>
+      <div class="nav-cta-group">
+        <a href="#whatsapp-section" class="btn-wa-pill">WhatsApp Order</a>
+        <button class="btn-tray" onclick="toggleTray(true)">
+          Tray <span class="tray-count" id="trayBadge">0</span>
         </button>
       </div>
     </div>
   </header>
 
-  <main class="wrap">
-    <!-- Hero with Flavour Mood Switch + Interactive Layers -->
-    <section class="hero">
-      <div>
-        <span class="eyebrow mono">Scroll Story • Live Kitchen • ₹89 – ₹199</span>
-        <h1 class="serif">Every layer, <em>live</em> as you scroll.</h1>
-        <p class="lead">
-          Pick a dish to shift the kitchen mood, tap any ingredient layer to add custom preferences, and scroll through the live cooking stages.
-        </p>
+  <main class="container">
+    <!-- Continuous Scroll Motion Band -->
+    <section class="motion-story-band" id="motion-stage">
+      <div class="hero-top">
+        <div>
+          <span class="eyebrow mono">TANDOOR LAB • SCROLL MOTION &amp; FULL MENU</span>
+          <h1 class="display">Every dish moves with your <span>scroll</span>.</h1>
+          <p class="hero-sub">
+            Switch between signature plates on the left, scroll down to watch the motion path shift through preparation, flame sear, plating, and ordering—then explore every menu section below.
+          </p>
 
-        <div class="dish-tabs" id="dishTabs"></div>
+          <div class="dish-pill-bar" id="spotlightSwitcher"></div>
 
-        <div class="hero-buy-bar">
-          <span class="hero-price serif" id="heroPrice">₹129</span>
-          <select class="spice-select" id="spiceLevel">
-            <option value="Mild Spice">Spice: Mild</option>
-            <option value="Medium Spice" selected>Spice: Medium</option>
-            <option value="Extra Char & Spicy">Spice: Extra Spicy</option>
-          </select>
-          <button class="btn-main" id="heroAddBtn">Add to Tray</button>
-          <a href="#kitchen" class="btn-sec">Kitchen Steps ↓</a>
+          <div class="hero-price-row">
+            <span class="hero-price" id="spotlightPrice">₹149</span>
+            <button class="btn-primary" id="spotlightAddBtn">+ Add to Tray</button>
+            <a href="#full-menu" class="btn-outline">Explore Full Menu ↓</a>
+          </div>
         </div>
 
-        <div class="layers-title mono">Tap a layer to toggle custom note:</div>
-        <div class="layers-grid" id="layersGrid"></div>
-      </div>
+        <div class="ribbon-stage">
+          <svg class="ribbon-svg" viewBox="0 0 500 400" preserveAspectRatio="none">
+            <path class="ribbon-path" id="motionRibbon" d="M -20 85 Q 150 20, 260 190 T 520 310" />
+          </svg>
 
-      <div class="visual-box" id="heroStageCard">
-        <img id="heroImg" src="" alt="Featured Dish">
-        <div class="visual-overlay">
-          <span class="mood-pill mono" id="heroMoodTag">MOOD: SMOKY TANDOOR</span>
-          <div class="visual-bottom">
-            <div>
-              <div class="mono" style="font-size: 11px; color: var(--gold);" id="heroNotePreview">Ready to serve fresh</div>
-              <div class="serif" style="font-size: 30px; font-weight: 700;" id="heroName">Tandoori Chicken Burger</div>
+          <span class="stage-header-badge mono" id="spotlightCatBadge">CATEGORY • PLATTERS</span>
+
+          <div class="rider-dish-card" id="riderCard">
+            <img id="spotlightImg" src="" alt="Spotlight Dish">
+            <div class="rider-dish-info">
+              <div>
+                <div class="mono" style="font-size: 10.5px; color: var(--gold);" id="spotlightMeta">PREP 14 MINS • MEDIUM SPICE</div>
+                <div class="display" style="font-size: 18px; font-weight: 700;" id="spotlightName">Smoky Grill Platter</div>
+              </div>
+              <span class="mono" style="font-size: 14px; font-weight: 700; color: var(--gold);" id="spotlightCardPrice">₹149</span>
             </div>
-            <span class="mood-pill mono" id="heroPrep">12 MINS</span>
           </div>
+
+          <div class="stage-bottom-note" id="spotlightDesc">
+            Charcoal-seared kebabs &amp; tikka bites served hot with mint chutney and crisp masala onions.
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 Scroll Beats Synced to Page Scroll -->
+      <div class="scroll-beats">
+        <div class="beat-card active" id="beat-0">
+          <span class="beat-num mono">01 • MARINATION</span>
+          <h3>Spiced Prep</h3>
+          <p>Fresh cuts marinated in curd, roasted spices &amp; herbs before hitting heat.</p>
+        </div>
+        <div class="beat-card" id="beat-1">
+          <span class="beat-num mono">02 • LIVE FLAME</span>
+          <h3>Grill &amp; Sizzle</h3>
+          <p>High-heat searing locks smoky aroma and juicy texture inside every bite.</p>
+        </div>
+        <div class="beat-card" id="beat-2">
+          <span class="beat-num mono">03 • PLATING</span>
+          <h3>Layers &amp; Sides</h3>
+          <p>Paired with dips, naans, raita, or crisp sides for complete balance.</p>
+        </div>
+        <div class="beat-card" id="beat-3">
+          <span class="beat-num mono">04 • INSTANT ORDER</span>
+          <h3>QR &amp; WhatsApp</h3>
+          <p>Build your tray in seconds and send a structured order straight via WhatsApp.</p>
         </div>
       </div>
     </section>
 
-    <!-- Live Kitchen Scroll Timeline -->
-    <section class="kitchen-sec" id="kitchen">
-      <div class="sec-head">
-        <span class="eyebrow mono">Live Kitchen Process</span>
-        <h2 class="serif">Watch how it moves from flame to plate.</h2>
+    <!-- Full Segregated Menu Section -->
+    <section class="menu-wrapper" id="full-menu">
+      <div class="section-title-row">
+        <div>
+          <span class="eyebrow mono">COMPLETE MENU BY CATEGORY</span>
+          <h2 class="display">Starters, Main Course, Platters &amp; More</h2>
+        </div>
+        <p style="font-size: 13px; color: var(--muted);">Practical Indian pricing • Freshly prepared to order</p>
       </div>
 
-      <div class="kitchen-layout">
-        <div class="kitchen-sticky">
-          <img id="stageImg" src="" alt="Kitchen Process">
-          <div class="kitchen-meta">
-            <div class="mono" style="font-size: 11px; color: var(--mood);" id="stageMetric">STEP 01</div>
-            <div style="font-weight: 700; font-size: 15px; margin-top: 2px;" id="stageCaption"></div>
+      <div class="cat-jump-bar">
+        <a href="#cat-starters" class="cat-jump">Starters</a>
+        <a href="#cat-maincourse" class="cat-jump">Main Course</a>
+        <a href="#cat-platters" class="cat-jump">Platters</a>
+        <a href="#cat-combos" class="cat-jump">Combos</a>
+        <a href="#cat-desserts" class="cat-jump">Desserts</a>
+        <a href="#cat-drinks" class="cat-jump">Soft Drinks</a>
+      </div>
+
+      <div id="menuSectionsContainer"></div>
+    </section>
+
+    <!-- Dedicated QR Scanner & WhatsApp Order Sections -->
+    <section class="utility-grid-sec">
+      <!-- QR Scanner Section -->
+      <div class="panel-box" id="qr-section">
+        <div>
+          <span class="eyebrow mono">QR TABLE &amp; COUNTER ACCESS</span>
+          <h2 class="display" style="font-size: 28px; margin-bottom: 6px;">Scan QR for Instant Menu</h2>
+          <p style="font-size: 13px; color: var(--muted);">
+            Place this QR code on tables, counters, or packaging. Diners scan with any phone camera to open the menu immediately without installing an app.
+          </p>
+        </div>
+
+        <div class="qr-showcase">
+          <div>
+            <div class="qr-matrix" id="qrMatrix"></div>
+            <div class="scanner-line" id="scannerBeam"></div>
+          </div>
+          <div style="flex: 1; min-width: 180px;">
+            <div class="mono" style="font-size: 11px; color: var(--gold); margin-bottom: 6px;">HOW QR SCAN WORKS</div>
+            <p style="font-size: 12.5px; color: var(--muted); margin-bottom: 10px;">
+              1. Point phone camera at table QR<br>
+              2. Menu opens directly in browser<br>
+              3. Pick dishes &amp; send order
+            </p>
+            <button class="btn-outline" style="padding: 8px 13px; font-size: 12px;" onclick="simulateQrScan()">
+              Simulate QR Scan
+            </button>
           </div>
         </div>
 
-        <div class="stage-list" id="stageList"></div>
-      </div>
-    </section>
-
-    <!-- Full Menu -->
-    <section class="menu-sec" id="menu">
-      <div class="sec-head">
-        <span class="eyebrow mono">Pocket-Friendly Menu</span>
-        <h2 class="serif">Everyday Indian favourites.</h2>
+        <div class="mono" style="font-size: 11.5px; color: var(--gold);" id="qrScanStatus">
+          STATUS • READY FOR CAMERA SCAN
+        </div>
       </div>
 
-      <div class="menu-grid" id="menuGrid"></div>
+      <!-- WhatsApp Order Section -->
+      <div class="panel-box" id="whatsapp-section">
+        <div>
+          <span class="eyebrow mono" style="color: var(--whatsapp);">WHATSAPP ORDER DESK</span>
+          <h2 class="display" style="font-size: 28px; margin-bottom: 6px;">Order Directly via WhatsApp</h2>
+          <p style="font-size: 13px; color: var(--muted);">
+            Add items to your tray from any menu section above, choose Dine-In or Takeaway, and generate a clean WhatsApp order message automatically.
+          </p>
+        </div>
+
+        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+          <button class="dish-pill active" id="mode-dine" onclick="setOrderType('Dine-In', this)">Dine-In</button>
+          <button class="dish-pill" id="mode-take" onclick="setOrderType('Takeaway', this)">Takeaway</button>
+          <select id="globalSpice" onchange="refreshWhatsAppPreview()" style="background: var(--surface-elevated); color: var(--text); border: 1px solid var(--border); border-radius: 999px; padding: 7px 12px; font-size: 12px;">
+            <option value="Mild">Spice: Mild</option>
+            <option value="Medium" selected>Spice: Medium</option>
+            <option value="Extra Spicy">Spice: Extra Spicy</option>
+          </select>
+        </div>
+
+        <div class="wa-preview-box mono" id="waMessagePreview"></div>
+
+        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+          <a id="waSendLink" href="#" target="_blank" rel="noopener" class="btn-wa" style="flex: 1;">
+            Open WhatsApp Order
+          </a>
+          <button class="btn-outline" onclick="copyWhatsAppText()">Copy Order Text</button>
+        </div>
+      </div>
     </section>
   </main>
 
-  <!-- Tray Drawer -->
-  <div class="overlay-bg drawer-mode" id="trayOverlay" onclick="if(event.target===this) openTray(false)">
+  <!-- Slide-out Tray Drawer -->
+  <div class="drawer-backdrop" id="trayBackdrop" onclick="if(event.target===this) toggleTray(false)">
     <div class="drawer">
       <div>
         <div style="display:flex; justify-content:space-between; align-items:center;">
-          <h3 class="serif" style="font-size: 26px;">Order Tray</h3>
-          <button onclick="openTray(false)" style="background:none; border:none; color:var(--muted); font-size:20px; cursor:pointer;">✕</button>
+          <h3 class="display" style="font-size: 24px;">Your Tray</h3>
+          <button onclick="toggleTray(false)" style="background:none; border:none; color:var(--muted); font-size:20px; cursor:pointer;">✕</button>
         </div>
-        <div class="mono" style="font-size: 11px; color: var(--gold); margin-top: 2px;" id="trayModeLabel">MODE: DINE-IN</div>
+        <p style="font-size: 12px; color: var(--muted);">Review items before sending via WhatsApp</p>
       </div>
 
-      <div class="drawer-items" id="trayItems"></div>
+      <div class="drawer-list" id="trayItemsList"></div>
 
-      <div class="bill">
+      <div class="summary-box">
         <div style="display:flex; justify-content:space-between; color:var(--muted);">
           <span>Items Total</span>
-          <span id="billSub">₹0</span>
+          <span id="drawerSub">₹0</span>
         </div>
         <div style="display:flex; justify-content:space-between; color:var(--muted);">
           <span>GST (5%)</span>
-          <span id="billGst">₹0</span>
+          <span id="drawerGst">₹0</span>
         </div>
-        <div class="bill-grand">
-          <span>Payable</span>
-          <span id="billTotal">₹0</span>
+        <div class="summary-total">
+          <span>Total</span>
+          <span id="drawerTotal">₹0</span>
         </div>
-        <button class="btn-main" style="width:100%; margin-top:8px;" onclick="sendToKitchen()">
-          Send Order to Kitchen
-        </button>
+        <a id="drawerWaBtn" href="#" target="_blank" rel="noopener" class="btn-wa" style="width:100%; margin-top:8px;">
+          Send Order on WhatsApp
+        </a>
       </div>
-    </div>
-  </div>
-
-  <!-- Table QR Modal -->
-  <div class="overlay-bg" id="qrOverlay" onclick="if(event.target===this) openQrModal(false)">
-    <div class="qr-card">
-      <div class="eyebrow mono">INSTANT TABLE MENU</div>
-      <h3 class="serif" style="font-size: 26px;">Scan for Live Menu</h3>
-      <p style="font-size: 12.5px; color: var(--muted); margin-top: 4px;">Opens directly in mobile browser — no app install needed.</p>
-      <div class="qr-box" id="qrPattern"></div>
-      <div class="mono" style="font-size: 11px; color: var(--gold); margin-bottom: 14px;">CHULHA &amp; CO. • DIGITAL MENU</div>
-      <button class="btn-main" style="width:100%;" onclick="openQrModal(false)">Close</button>
     </div>
   </div>
 
   <script>
-    const ITEMS = [
+    const MENU_DATA = [
       {
-        id: 'tandoori-burger',
-        name: 'Tandoori Chicken Burger',
-        price: 129,
-        prep: '12 MINS',
-        veg: false,
-        mood: 'tandoor',
-        moodLabel: 'MOOD: SMOKY TANDOOR',
-        img: 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=900&q=80',
-        desc: 'Charcoal-grilled chicken tikka patty, mint-garlic mayo, crunchy onions & toasted bun.',
-        layers: [
-          { code: 'L1', name: 'Butter-Toasted Bun', note: 'Extra toasted' },
-          { code: 'L2', name: 'Mint-Garlic Mayo', note: 'Extra mint dip' },
-          { code: 'L3', name: 'Coal Tikka Patty', note: 'Charred smoky' },
-          { code: 'L4', name: 'Masala Onion & Greens', note: 'Extra crunchy' }
-        ],
-        stages: [
+        id: 'starters',
+        title: 'Starters',
+        subtitle: 'HOT & CRISP SMALL PLATES • ₹69 – ₹139',
+        items: [
           {
-            metric: 'STEP 01 • MARINATION (4°C)',
-            title: 'Hung Curd & Kashmiri Chilli Rest',
-            desc: 'Chicken cuts rest in roasted cumin, ginger-garlic & mustard oil.',
-            img: 'https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?auto=format&fit=crop&w=900&q=80'
+            id: 'paneer-tikka-starter',
+            name: 'Charcoal Paneer Tikka',
+            price: 119,
+            prep: '12 mins',
+            veg: true,
+            img: 'https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?auto=format&fit=crop&w=800&q=80',
+            desc: 'Soft paneer cubes marinated in spiced curd & roasted over live coals with mint dip.'
           },
           {
-            metric: 'STEP 02 • LIVE COAL (260°C)',
-            title: 'Charcoal Sear & Butter Basting',
-            desc: 'Seared over live coals for smoky outer crust and juicy inside.',
-            img: 'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=900&q=80'
+            id: 'crispy-chilli-potato',
+            name: 'Crispy Honey Chilli Potato',
+            price: 89,
+            prep: '10 mins',
+            veg: true,
+            img: 'https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?auto=format&fit=crop&w=800&q=80',
+            desc: 'Crunchy potato fingers tossed in sweet-spicy chilli glaze & toasted sesame seeds.'
           },
           {
-            metric: 'STEP 03 • LAYERING',
-            title: 'Bun Toast, Mint Spread & Patty Stack',
-            desc: 'Stacked hot with fresh greens, mint mayo and spiced onions.',
-            img: 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=900&q=80'
+            id: 'chicken-tikka-starter',
+            name: 'Angara Chicken Tikka',
+            price: 139,
+            prep: '14 mins',
+            veg: false,
+            img: 'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=800&q=80',
+            desc: 'Boneless chicken chunks charred with smoky spices, lemon & laccha pyaz.'
           },
           {
-            metric: 'STEP 04 • HOT SERVE (72°C)',
-            title: 'Warm Foil Wrap & Sides',
-            desc: 'Packed hot to hold aroma and texture until served.',
-            img: 'https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?auto=format&fit=crop&w=900&q=80'
+            id: 'tandoori-burger-starter',
+            name: 'Tandoori Chicken Burger',
+            price: 99,
+            prep: '10 mins',
+            veg: false,
+            img: 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=800&q=80',
+            desc: 'Spiced chicken patty, mint-garlic mayo & crisp onion inside a toasted bun.'
+          },
+          {
+            id: 'paneer-burger-starter',
+            name: 'Crispy Paneer Burger',
+            price: 69,
+            prep: '9 mins',
+            veg: true,
+            img: 'https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=80',
+            desc: 'Golden paneer patty with tandoori spread, lettuce & soft toasted bun.'
+          },
+          {
+            id: 'egg-chicken-roll',
+            name: 'Double Egg Chicken Roll',
+            price: 109,
+            prep: '11 mins',
+            veg: false,
+            img: 'https://images.unsplash.com/photo-1626700051175-6818013e1d4f?auto=format&fit=crop&w=800&q=80',
+            desc: 'Flaky laccha paratha wrapped with double egg, chicken tikka & green chutney.'
           }
         ]
       },
       {
-        id: 'paneer-burger',
-        name: 'Crispy Paneer Tikka Burger',
-        price: 89,
-        prep: '10 MINS',
-        veg: true,
-        mood: 'malai',
-        moodLabel: 'MOOD: CREAMY MALAI & PANEER',
-        img: 'https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=900&q=80',
-        desc: 'Spiced malai paneer slab, smoky tandoori dip, crisp greens & toasted bun.',
-        layers: [
-          { code: 'L1', name: 'Soft Milk Bun', note: 'Lightly buttered' },
-          { code: 'L2', name: 'Tandoori Cream Dip', note: 'Extra sauce' },
-          { code: 'L3', name: 'Masala Paneer Slab', note: 'Extra crisp' },
-          { code: 'L4', name: 'Lettuce & Chaat Dust', note: 'Tangy finish' }
-        ],
-        stages: [
+        id: 'maincourse',
+        title: 'Main Course',
+        subtitle: 'RICH CURRIES, DALS & BIRYANI • ₹119 – ₹189',
+        items: [
           {
-            metric: 'STEP 01 • PANEER PREP',
-            title: 'Fresh Slab Cut & Spice Coating',
-            desc: 'Thick paneer slices seasoned with roasted spices and herbs.',
-            img: 'https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=900&q=80'
+            id: 'dal-makhani-main',
+            name: 'Signature Dal Makhani',
+            price: 119,
+            prep: '12 mins',
+            veg: true,
+            img: 'https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=800&q=80',
+            desc: 'Slow-simmered black lentils finished with cream, butter & kasuri methi.'
           },
           {
-            metric: 'STEP 02 • GRIDDLE SEAR (210°C)',
-            title: 'Golden Crisp Exterior',
-            desc: 'Seared hot on griddle while keeping paneer soft inside.',
-            img: 'https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=900&q=80'
+            id: 'butter-chicken-main',
+            name: 'Smoky Butter Chicken',
+            price: 169,
+            prep: '15 mins',
+            veg: false,
+            img: 'https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?auto=format&fit=crop&w=800&q=80',
+            desc: 'Tender charcoal chicken in velvety tomato-cashew gravy with butter finish.'
           },
           {
-            metric: 'STEP 03 • LAYERING',
-            title: 'Tandoori Dip & Fresh Crunch',
-            desc: 'Assembled with crisp iceberg lettuce and spiced spread.',
-            img: 'https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=900&q=80'
+            id: 'paneer-lababdar-main',
+            name: 'Paneer Lababdar',
+            price: 139,
+            prep: '13 mins',
+            veg: true,
+            img: 'https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=800&q=80',
+            desc: 'Soft paneer cubes in rich spiced tomato-onion gravy with grated paneer top.'
           },
           {
-            metric: 'STEP 04 • HOT SERVE (70°C)',
-            title: 'Fresh Off the Tawa',
-            desc: 'Dusted with chaat masala and served warm.',
-            img: 'https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?auto=format&fit=crop&w=900&q=80'
+            id: 'dum-biryani-main',
+            name: 'Spiced Chicken Dum Biryani',
+            price: 159,
+            prep: '15 mins',
+            veg: false,
+            img: 'https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=800&q=80',
+            desc: 'Aromatic basmati rice layered with spiced chicken, fried onions & raita.'
+          },
+          {
+            id: 'veg-handi-biryani',
+            name: 'Subz Dum Biryani',
+            price: 129,
+            prep: '14 mins',
+            veg: true,
+            img: 'https://images.unsplash.com/photo-1589302168068-964664d93dc0?auto=format&fit=crop&w=800&q=80',
+            desc: 'Fragrant long-grain rice cooked with seasonal vegetables, herbs & mint raita.'
           }
         ]
       },
       {
-        id: 'egg-roll',
-        name: 'Double Egg Chicken Tikka Roll',
-        price: 119,
-        prep: '11 MINS',
-        veg: false,
-        mood: 'dum',
-        moodLabel: 'MOOD: SPICY STREET & DUM',
-        img: 'https://images.unsplash.com/photo-1626700051175-6818013e1d4f?auto=format&fit=crop&w=900&q=80',
-        desc: 'Flaky laccha paratha coated with double egg, smoky chicken tikka & green chutney.',
-        layers: [
-          { code: 'L1', name: 'Laccha Paratha', note: 'Extra flaky' },
-          { code: 'L2', name: 'Double Egg Coat', note: 'Well done' },
-          { code: 'L3', name: 'Chicken Tikka Bits', note: 'Extra chicken' },
-          { code: 'L4', name: 'Green Chutney & Onion', note: 'Tangy & spicy' }
-        ],
-        stages: [
+        id: 'platters',
+        title: 'Platters',
+        subtitle: 'ASSORTED GRILL & FEAST BOARDS • ₹149 – ₹249',
+        items: [
           {
-            metric: 'STEP 01 • DOUGH STRETCH',
-            title: 'Layered Paratha on Tawa',
-            desc: 'Hand-layered dough pressed on hot tawa for crisp flakes.',
-            img: 'https://images.unsplash.com/photo-1626700051175-6818013e1d4f?auto=format&fit=crop&w=900&q=80'
+            id: 'veg-grill-platter',
+            name: 'Veg Tandoori Platter',
+            price: 149,
+            prep: '15 mins',
+            veg: true,
+            img: 'https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?auto=format&fit=crop&w=800&q=80',
+            desc: 'Paneer tikka, grilled mushrooms & spiced bites with mint chutney & onion rings.'
           },
           {
-            metric: 'STEP 02 • EGG COAT (220°C)',
-            title: 'Double Egg Cooked On',
-            desc: 'Whisked eggs seared directly onto the flaky paratha.',
-            img: 'https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?auto=format&fit=crop&w=900&q=80'
+            id: 'nonveg-grill-platter',
+            name: 'Tandoor Lab Grill Platter',
+            price: 199,
+            prep: '16 mins',
+            veg: false,
+            img: 'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=800&q=80',
+            desc: 'Assorted chicken tikka, malai bites & seekh kebab with chutney & salad.'
           },
           {
-            metric: 'STEP 03 • ROLL FILLING',
-            title: 'Tikka Chunks & Mint Chutney',
-            desc: 'Loaded with smoky chicken pieces, onions & chutney.',
-            img: 'https://images.unsplash.com/photo-1626700051175-6818013e1d4f?auto=format&fit=crop&w=900&q=80'
-          },
-          {
-            metric: 'STEP 04 • HOT SERVE (75°C)',
-            title: 'Rolled Tight & Warm',
-            desc: 'Easy to hold, rich in flavor from first bite to last.',
-            img: 'https://images.unsplash.com/photo-1626700051175-6818013e1d4f?auto=format&fit=crop&w=900&q=80'
+            id: 'grand-sharing-platter',
+            name: 'Grand Feast Platter (For 2)',
+            price: 249,
+            prep: '18 mins',
+            veg: false,
+            img: 'https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?auto=format&fit=crop&w=800&q=80',
+            desc: 'Generous mix of smoky tikka, rolls, dips & crisp sides meant for sharing.'
           }
         ]
       },
       {
-        id: 'dal-combo',
-        name: 'Dal Makhani & 2 Butter Naan',
-        price: 149,
-        prep: '14 MINS',
-        veg: true,
-        mood: 'malai',
-        moodLabel: 'MOOD: CREAMY MALAI & PANEER',
-        img: 'https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=900&q=80',
-        desc: 'Slow-cooked black lentil curry finished with butter & cream, with 2 butter naans.',
-        layers: [
-          { code: 'L1', name: 'Slow Black Dal', note: 'Rich & thick' },
-          { code: 'L2', name: 'Cream & Butter Swirl', note: 'Extra butter' },
-          { code: 'L3', name: '2 Butter Naans', note: 'Hot & soft' },
-          { code: 'L4', name: 'Onion & Chilli', note: 'Classic side' }
-        ],
-        stages: [
+        id: 'combos',
+        title: 'Combos',
+        subtitle: 'COMPLETE VALUE MEALS • ₹119 – ₹189',
+        items: [
           {
-            metric: 'STEP 01 • SLOW SIMMER',
-            title: 'Gentle Spice & Tomato Simmer',
-            desc: 'Slow-cooked for deep body and balanced spice.',
-            img: 'https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=900&q=80'
+            id: 'dal-naan-combo',
+            name: 'Dal Makhani + 2 Butter Naan',
+            price: 139,
+            prep: '12 mins',
+            veg: true,
+            img: 'https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=800&q=80',
+            desc: 'Creamy dal makhani paired with two hot butter naans & tangy onions.'
           },
           {
-            metric: 'STEP 02 • NAAN BAKE (310°C)',
-            title: 'Hot Butter Naans',
-            desc: 'Baked hot and finished with melted butter.',
-            img: 'https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?auto=format&fit=crop&w=900&q=80'
+            id: 'burger-fries-combo',
+            name: 'Tandoori Burger + Fries + Drink',
+            price: 149,
+            prep: '11 mins',
+            veg: false,
+            img: 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=800&q=80',
+            desc: 'Tandoori chicken burger, golden fries & chilled soft drink.'
           },
           {
-            metric: 'STEP 03 • CREAM FINISH',
-            title: 'Kasuri Methi & Cream',
-            desc: 'Finished with crushed kasuri methi and cream.',
-            img: 'https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=900&q=80'
-          },
-          {
-            metric: 'STEP 04 • HOT SERVE (78°C)',
-            title: 'Complete Meal Bowl',
-            desc: 'Served hot with accompaniments.',
-            img: 'https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=900&q=80'
+            id: 'biryani-tikka-combo',
+            name: 'Biryani + 2 Tikka Pieces + Raita',
+            price: 189,
+            prep: '15 mins',
+            veg: false,
+            img: 'https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=800&q=80',
+            desc: 'Full biryani bowl with two smoky tikka pieces and cooling raita.'
           }
         ]
       },
       {
-        id: 'grill-platter',
-        name: 'Mini Tandoori Grill Platter',
-        price: 199,
-        prep: '16 MINS',
-        veg: false,
-        mood: 'dum',
-        moodLabel: 'MOOD: SPICY STREET & DUM',
-        img: 'https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?auto=format&fit=crop&w=900&q=80',
-        desc: 'Assorted grilled chicken tikka, malai bites & seekh with mint dip & onion rings.',
-        layers: [
-          { code: 'L1', name: 'Spiced Chicken Tikka', note: 'Smoky char' },
-          { code: 'L2', name: 'Creamy Malai Bites', note: 'Tender & mild' },
-          { code: 'L3', name: 'Spiced Seekh Cut', note: 'Herb seasoned' },
-          { code: 'L4', name: 'Mint Chutney & Onion', note: 'Extra chutney' }
-        ],
-        stages: [
+        id: 'desserts',
+        title: 'Desserts',
+        subtitle: 'SWEET FINISHERS • ₹59 – ₹99',
+        items: [
           {
-            metric: 'STEP 01 • SKEWER PREP',
-            title: 'Assorted Cuts on Skewers',
-            desc: 'Prepared fresh for uniform grilling.',
-            img: 'https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?auto=format&fit=crop&w=900&q=80'
+            id: 'gulab-jamun',
+            name: 'Warm Gulab Jamun (2 pcs)',
+            price: 59,
+            prep: '5 mins',
+            veg: true,
+            img: 'https://images.unsplash.com/photo-1666190092159-3171cf0fbb12?auto=format&fit=crop&w=800&q=80',
+            desc: 'Soft khoya dumplings soaked in warm cardamom-rose sugar syrup.'
           },
           {
-            metric: 'STEP 02 • LIVE GRILL',
-            title: 'Charcoal & Flame Roast',
-            desc: 'Roasted hot for smoky aroma and tender texture.',
-            img: 'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=900&q=80'
+            id: 'kesar-kulfi',
+            name: 'Kesar Pista Kulfi Slice',
+            price: 79,
+            prep: '3 mins',
+            veg: true,
+            img: 'https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=800&q=80',
+            desc: 'Dense chilled traditional kulfi infused with saffron & crushed pistachios.'
           },
           {
-            metric: 'STEP 03 • SEASONING',
-            title: 'Chaat Masala & Warm Glaze',
-            desc: 'Lightly brushed and dusted with spice.',
-            img: 'https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?auto=format&fit=crop&w=900&q=80'
+            id: 'brownie-fudge',
+            name: 'Hot Chocolate Fudge Brownie',
+            price: 99,
+            prep: '6 mins',
+            veg: true,
+            img: 'https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=800&q=80',
+            desc: 'Rich chocolate brownie served warm with dark cocoa fudge sauce.'
+          }
+        ]
+      },
+      {
+        id: 'drinks',
+        title: 'Soft Drinks',
+        subtitle: 'CHILLED REFRESHERS • ₹49 – ₹89',
+        items: [
+          {
+            id: 'masala-cola',
+            name: 'Chilled Masala Cola (300 ml)',
+            price: 49,
+            prep: '2 mins',
+            veg: true,
+            img: 'https://images.unsplash.com/photo-1581636625402-29b2a704ef13?auto=format&fit=crop&w=800&q=80',
+            desc: 'Ice-cold cola spiked with roasted cumin, lemon & chatpata masala.'
           },
           {
-            metric: 'STEP 04 • HOT SERVE',
-            title: 'Platter with Fresh Mint Dip',
-            desc: 'Served hot with mint chutney and onions.',
-            img: 'https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?auto=format&fit=crop&w=900&q=80'
+            id: 'nimbu-shikanji',
+            name: 'Fresh Nimbu Shikanji',
+            price: 59,
+            prep: '3 mins',
+            veg: true,
+            img: 'https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=800&q=80',
+            desc: 'Fresh lime juice, mint leaves, black salt & chilled soda or water.'
+          },
+          {
+            id: 'sweet-lassi',
+            name: 'Thick Malai Sweet Lassi',
+            price: 89,
+            prep: '4 mins',
+            veg: true,
+            img: 'https://images.unsplash.com/photo-1571091718767-18b5b1457add?auto=format&fit=crop&w=800&q=80',
+            desc: 'Chilled yogurt blend topped with thick cream & cardamom.'
           }
         ]
       }
     ];
 
-    let currentDish = ITEMS[0];
-    let currentStage = 0;
-    let pickedLayers = new Set();
-    let orderMode = 'Dine-In';
-    let tray = [];
+    const ALL_ITEMS = MENU_DATA.flatMap(cat =>
+      cat.items.map(item => ({ ...item, categoryName: cat.title }))
+    );
 
-    function renderDishTabs() {
-      const box = document.getElementById('dishTabs');
-      box.innerHTML = ITEMS.map(item => `
-        <button class="dish-tab ${item.id === currentDish.id ? 'active' : ''}" onclick="chooseDish('${item.id}')">
-          ${item.name} • ₹${item.price}
-        </button>
-      `).join('');
-    }
+    const SPOTLIGHT_IDS = [
+      'nonveg-grill-platter',
+      'butter-chicken-main',
+      'dal-naan-combo',
+      'chicken-tikka-starter',
+      'gulab-jamun'
+    ];
 
-    function chooseDish(id) {
-      const found = ITEMS.find(i => i.id === id);
-      if (!found) return;
-      currentDish = found;
-      currentStage = 0;
-      pickedLayers.clear();
+    let activeSpotlightId = SPOTLIGHT_IDS[0];
+    let orderType = 'Dine-In';
+    let cart = [];
 
-      document.body.setAttribute('data-mood', currentDish.mood);
-      document.getElementById('heroMoodTag').textContent = currentDish.moodLabel;
-      document.getElementById('heroName').textContent = currentDish.name;
-      document.getElementById('heroPrice').textContent = `₹${currentDish.price}`;
-      document.getElementById('heroPrep').textContent = currentDish.prep;
-      document.getElementById('heroImg').src = currentDish.img;
-      document.getElementById('heroNotePreview').textContent = 'Tap layers to add custom notes';
-      document.getElementById('heroAddBtn').onclick = () => addDishToTray(currentDish.id);
-
-      renderLayers();
-      renderDishTabs();
-      renderStages();
-      setStage(0);
-    }
-
-    function renderLayers() {
-      const grid = document.getElementById('layersGrid');
-      grid.innerHTML = currentDish.layers.map((l, i) => {
-        const key = `${currentDish.id}-${i}`;
-        const active = pickedLayers.has(key);
+    function renderSpotlightBar() {
+      const bar = document.getElementById('spotlightSwitcher');
+      bar.innerHTML = SPOTLIGHT_IDS.map(id => {
+        const item = ALL_ITEMS.find(i => i.id === id);
         return `
-          <button type="button" class="layer-btn ${active ? 'picked' : ''}" onclick="toggleLayer('${key}', '${l.note}')">
-            <small class="mono">${l.code} • ${active ? 'SELECTED' : 'TAP TO NOTE'}</small>
-            <strong>${l.name}</strong>
-            <em>${l.note}</em>
+          <button class="dish-pill ${item.id === activeSpotlightId ? 'active' : ''}" onclick="setSpotlight('${item.id}')">
+            ${item.name} • ₹${item.price}
           </button>
         `;
       }).join('');
-
-      const notes = Array.from(pickedLayers).map(k => {
-        const idx = Number(k.split('-').pop());
-        return currentDish.layers[idx]?.note;
-      }).filter(Boolean);
-
-      document.getElementById('heroNotePreview').textContent = notes.length
-        ? `Notes: ${notes.join(', ')}`
-        : 'Standard fresh build';
     }
 
-    function toggleLayer(key) {
-      if (pickedLayers.has(key)) pickedLayers.delete(key);
-      else pickedLayers.add(key);
-      renderLayers();
-    }
-
-    function renderStages() {
-      const list = document.getElementById('stageList');
-      list.innerHTML = currentDish.stages.map((s, idx) => `
-        <article class="stage-item ${idx === currentStage ? 'active' : ''}" id="stageCard-${idx}" onclick="setStage(${idx})">
-          <div class="stage-top mono">
-            <span>${s.metric}</span>
-            <span>0${idx + 1}/04</span>
-          </div>
-          <h3>${s.title}</h3>
-          <p>${s.desc}</p>
-        </article>
-      `).join('');
-
-      bindStageScroll();
-    }
-
-    function setStage(idx) {
-      currentStage = idx;
-      const st = currentDish.stages[idx];
-      document.querySelectorAll('.stage-item').forEach((el, i) => {
-        el.classList.toggle('active', i === idx);
-      });
-      document.getElementById('stageImg').src = st.img;
-      document.getElementById('stageMetric').textContent = st.metric;
-      document.getElementById('stageCaption').textContent = st.title;
-    }
-
-    function renderMenu() {
-      const grid = document.getElementById('menuGrid');
-      grid.innerHTML = ITEMS.map(item => `
-        <article class="card">
-          <div class="card-img">
-            <img src="${item.img}" alt="${item.name}" loading="lazy">
-            <span class="diet-tag mono">${item.veg ? '● VEG' : '▲ NON-VEG'}</span>
-          </div>
-          <div class="card-body">
-            <div>
-              <div class="card-title">${item.name}</div>
-              <p class="card-desc">${item.desc}</p>
-            </div>
-            <div class="card-foot">
-              <span class="card-price serif">₹${item.price}</span>
-              <div class="mini-btns">
-                <button class="mini-btn" onclick="chooseDish('${item.id}'); window.scrollTo({top:0, behavior:'smooth'});">Inspect</button>
-                <button class="mini-btn go" onclick="addDishToTray('${item.id}')">+ Add</button>
-              </div>
-            </div>
-          </div>
-        </article>
-      `).join('');
-    }
-
-    function setOrderMode(mode, btn) {
-      orderMode = mode;
-      document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      document.getElementById('trayModeLabel').textContent = `MODE: ${mode.toUpperCase()}`;
-    }
-
-    function addDishToTray(id) {
-      const item = ITEMS.find(i => i.id === id);
+    function setSpotlight(id) {
+      const item = ALL_ITEMS.find(i => i.id === id);
       if (!item) return;
+      activeSpotlightId = id;
 
-      const spice = document.getElementById('spiceLevel').value;
-      const customNotes = (id === currentDish.id)
-        ? Array.from(pickedLayers).map(k => {
-            const idx = Number(k.split('-').pop());
-            return currentDish.layers[idx]?.note;
-          }).filter(Boolean)
-        : [];
+      document.getElementById('spotlightCatBadge').textContent = `CATEGORY • ${item.categoryName.toUpperCase()}`;
+      document.getElementById('spotlightName').textContent = item.name;
+      document.getElementById('spotlightPrice').textContent = `₹${item.price}`;
+      document.getElementById('spotlightCardPrice').textContent = `₹${item.price}`;
+      document.getElementById('spotlightMeta').textContent = `PREP ${item.prep.toUpperCase()} • ${item.veg ? 'VEG' : 'NON-VEG'}`;
+      document.getElementById('spotlightDesc').textContent = item.desc;
+      document.getElementById('spotlightImg').src = item.img;
+      document.getElementById('spotlightAddBtn').onclick = () => addToCart(item.id);
 
-      const noteText = [spice, ...customNotes].join(' • ');
-      const existing = tray.find(t => t.id === id && t.noteText === noteText);
+      renderSpotlightBar();
+    }
+
+    function renderAllMenuSections() {
+      const container = document.getElementById('menuSectionsContainer');
+      container.innerHTML = MENU_DATA.map(cat => `
+        <div class="category-block" id="cat-${cat.id}">
+          <div class="category-header">
+            <h3 class="display">${cat.title}</h3>
+            <span class="mono">${cat.subtitle}</span>
+          </div>
+          <div class="items-grid">
+            ${cat.items.map(item => `
+              <article class="menu-card">
+                <div class="menu-thumb">
+                  <img src="${item.img}" alt="${item.name}" loading="lazy">
+                  <span class="diet-badge mono" style="color:${item.veg ? 'var(--veg)' : 'var(--nonveg)'};">
+                    ${item.veg ? '● VEG' : '▲ NON-VEG'}
+                  </span>
+                </div>
+                <div class="menu-content">
+                  <div>
+                    <div class="menu-item-title">${item.name}</div>
+                    <p class="menu-item-desc">${item.desc}</p>
+                  </div>
+                  <div class="menu-item-foot">
+                    <span class="menu-item-price">₹${item.price}</span>
+                    <div class="card-btns">
+                      <button class="btn-tiny" onclick="setSpotlight('${item.id}'); document.getElementById('motion-stage').scrollIntoView({behavior:'smooth'});">Focus</button>
+                      <button class="btn-tiny add" onclick="addToCart('${item.id}')">+ Add</button>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            `).join('')}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function addToCart(id) {
+      const item = ALL_ITEMS.find(i => i.id === id);
+      if (!item) return;
+      const existing = cart.find(c => c.id === id);
       if (existing) {
         existing.qty += 1;
       } else {
-        tray.push({
-          id: item.id,
-          name: item.name,
-          price: item.price,
-          noteText,
-          qty: 1
-        });
+        cart.push({ id: item.id, name: item.name, price: item.price, qty: 1 });
       }
-      updateTray();
+      updateOrderUI();
     }
 
-    function updateQty(index, delta) {
-      if (!tray[index]) return;
-      tray[index].qty += delta;
-      if (tray[index].qty <= 0) tray.splice(index, 1);
-      updateTray();
+    function changeQty(idx, delta) {
+      if (!cart[idx]) return;
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) cart.splice(idx, 1);
+      updateOrderUI();
     }
 
-    function updateTray() {
-      const totalQty = tray.reduce((s, t) => s + t.qty, 0);
-      document.getElementById('trayCount').textContent = totalQty;
+    function setOrderType(type, btn) {
+      orderType = type;
+      document.querySelectorAll('#mode-dine, #mode-take').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      refreshWhatsAppPreview();
+    }
 
-      const list = document.getElementById('trayItems');
-      if (tray.length === 0) {
-        list.innerHTML = `<p style="color:var(--muted); font-size:13px; text-align:center; margin-top:34px;">Tray is empty. Pick a dish to start.</p>`;
-        document.getElementById('billSub').textContent = '₹0';
-        document.getElementById('billGst').textContent = '₹0';
-        document.getElementById('billTotal').textContent = '₹0';
+    function buildWhatsAppMessage() {
+      const spice = document.getElementById('globalSpice').value;
+      if (cart.length === 0) {
+        return `TANDOOR LAB — ${orderType} Order\nSpice Level: ${spice}\n\nNo items added yet. Add dishes from the menu to generate your order summary.`;
+      }
+
+      let sub = 0;
+      const lines = cart.map(item => {
+        const lineTotal = item.price * item.qty;
+        sub += lineTotal;
+        return `• ${item.name} x${item.qty} — ₹${lineTotal}`;
+      });
+      const gst = Math.round(sub * 0.05);
+      const total = sub + gst;
+
+      return [
+        `TANDOOR LAB — ${orderType} Order`,
+        `Spice Preference: ${spice}`,
+        ``,
+        ...lines,
+        ``,
+        `Subtotal: ₹${sub}`,
+        `GST (5%): ₹${gst}`,
+        `Total Payable: ₹${total}`
+      ].join('\n');
+    }
+
+    function refreshWhatsAppPreview() {
+      const text = buildWhatsAppMessage();
+      document.getElementById('waMessagePreview').textContent = text;
+      const encoded = encodeURIComponent(text);
+      const waUrl = `https://wa.me/?text=${encoded}`;
+      document.getElementById('waSendLink').href = waUrl;
+      document.getElementById('drawerWaBtn').href = waUrl;
+    }
+
+    function copyWhatsAppText() {
+      const text = buildWhatsAppMessage();
+      navigator.clipboard?.writeText(text);
+      alert('Order message copied. You can paste it directly into WhatsApp.');
+    }
+
+    function updateOrderUI() {
+      const totalQty = cart.reduce((s, c) => s + c.qty, 0);
+      document.getElementById('trayBadge').textContent = totalQty;
+
+      const list = document.getElementById('trayItemsList');
+      if (cart.length === 0) {
+        list.innerHTML = `<p style="color:var(--muted); font-size:13px; text-align:center; margin-top:36px;">Your tray is empty. Tap "+ Add" on any item from Starters, Main Course, Platters, Combos, Desserts, or Soft Drinks.</p>`;
+        document.getElementById('drawerSub').textContent = '₹0';
+        document.getElementById('drawerGst').textContent = '₹0';
+        document.getElementById('drawerTotal').textContent = '₹0';
+        refreshWhatsAppPreview();
         return;
       }
 
       let sub = 0;
-      list.innerHTML = tray.map((t, idx) => {
-        const line = t.price * t.qty;
+      list.innerHTML = cart.map((c, idx) => {
+        const line = c.price * c.qty;
         sub += line;
         return `
-          <div class="tray-row">
+          <div class="order-line">
             <div>
-              <strong>${t.name}</strong>
-              <div style="font-size:11px; color:var(--gold);">${t.noteText}</div>
-              <div style="font-size:12px; color:var(--muted);">₹${t.price} × ${t.qty} = ₹${line}</div>
+              <strong>${c.name}</strong>
+              <div style="font-size:11.5px; color:var(--muted);">₹${c.price} × ${c.qty} = ₹${line}</div>
             </div>
-            <div class="qty-box">
-              <button onclick="updateQty(${idx}, -1)">−</button>
-              <span>${t.qty}</span>
-              <button onclick="updateQty(${idx}, 1)">+</button>
+            <div class="qty-controls">
+              <button onclick="changeQty(${idx}, -1)">−</button>
+              <span>${c.qty}</span>
+              <button onclick="changeQty(${idx}, 1)">+</button>
             </div>
           </div>
         `;
       }).join('');
 
       const gst = Math.round(sub * 0.05);
-      document.getElementById('billSub').textContent = `₹${sub}`;
-      document.getElementById('billGst').textContent = `₹${gst}`;
-      document.getElementById('billTotal').textContent = `₹${sub + gst}`;
+      document.getElementById('drawerSub').textContent = `₹${sub}`;
+      document.getElementById('drawerGst').textContent = `₹${gst}`;
+      document.getElementById('drawerTotal').textContent = `₹${sub + gst}`;
+      refreshWhatsAppPreview();
     }
 
-    function openTray(open) {
-      document.getElementById('trayOverlay').classList.toggle('open', open);
+    function toggleTray(open) {
+      document.getElementById('trayBackdrop').classList.toggle('open', open);
     }
 
-    function openQrModal(open) {
-      document.getElementById('qrOverlay').classList.toggle('open', open);
-    }
-
-    function buildDecorativeQr() {
-      const box = document.getElementById('qrPattern');
-      const pattern = [
+    function buildQrMatrix() {
+      const matrix = document.getElementById('qrMatrix');
+      const cells = [
         1,1,1,0,1,1,1,
         1,0,1,1,1,0,1,
         1,1,1,0,1,1,1,
@@ -1357,68 +1447,66 @@
         1,0,1,1,0,1,0,
         1,1,1,0,1,1,1
       ];
-      box.innerHTML = pattern.map(bit => `
-        <div class="qr-cell" style="background:${bit ? '#111' : 'transparent'};"></div>
-      `).join('');
+      matrix.innerHTML = cells.map(bit => `<div style="border-radius:2px; background:${bit ? '#111' : 'transparent'};"></div>`).join('');
     }
 
-    function sendToKitchen() {
-      if (tray.length === 0) {
-        alert('Please add at least one dish first.');
-        return;
-      }
-      alert(`${orderMode} order sent to kitchen! Fresh preparation has started.`);
-      tray = [];
-      updateTray();
-      openTray(false);
+    function simulateQrScan() {
+      const statusEl = document.getElementById('qrScanStatus');
+      statusEl.textContent = 'STATUS • QR SCANNED — JUMPING TO FULL MENU';
+      document.getElementById('full-menu').scrollIntoView({ behavior: 'smooth' });
+      setTimeout(() => {
+        statusEl.textContent = 'STATUS • READY FOR CAMERA SCAN';
+      }, 2500);
     }
 
-    // GSAP Continuous Scroll Motion
+    // GSAP Ribbon & Scroll Beat Motion
     gsap.registerPlugin(ScrollTrigger);
 
     window.addEventListener('scroll', () => {
-      const el = document.documentElement;
-      const pct = (el.scrollTop / (el.scrollHeight - el.clientHeight || 1)) * 100;
-      document.getElementById('scrollFill').style.width = `${pct}%`;
-      document.getElementById('railProgress').style.height = `${pct}%`;
-      gsap.to('#railOrb', { y: (pct / 100) * 110, duration: 0.15, overwrite: 'auto' });
+      const doc = document.documentElement;
+      const pct = (doc.scrollTop / (doc.scrollHeight - doc.clientHeight || 1)) * 100;
+      document.getElementById('topBar').style.width = `${pct}%`;
     });
 
-    gsap.to('#heroImg', {
-      scale: 1.07,
-      y: 18,
+    gsap.to('#riderCard', {
+      y: 26,
+      rotation: 1.5,
       scrollTrigger: {
-        trigger: '.hero',
+        trigger: '.motion-story-band',
         start: 'top top',
         end: 'bottom top',
         scrub: true
       }
     });
 
-    function bindStageScroll() {
-      ScrollTrigger.getAll().forEach(st => {
-        if (st.vars && st.vars.id && st.vars.id.startsWith('kstage-')) st.kill();
-      });
+    gsap.to('#scannerBeam', {
+      x: 12,
+      repeat: -1,
+      yoyo: true,
+      duration: 1.1,
+      ease: 'sine.inOut'
+    });
 
-      currentDish.stages.forEach((_, idx) => {
-        const card = document.getElementById(`stageCard-${idx}`);
-        if (!card) return;
-        ScrollTrigger.create({
-          id: `kstage-${idx}`,
-          trigger: card,
-          start: 'top center',
-          end: 'bottom center',
-          onEnter: () => setStage(idx),
-          onEnterBack: () => setStage(idx)
-        });
+    const beatCards = document.querySelectorAll('.beat-card');
+    beatCards.forEach((card, idx) => {
+      ScrollTrigger.create({
+        trigger: card,
+        start: 'top 75%',
+        end: 'bottom 45%',
+        onEnter: () => activateBeat(idx),
+        onEnterBack: () => activateBeat(idx)
       });
+    });
+
+    function activateBeat(activeIdx) {
+      beatCards.forEach((c, i) => c.classList.toggle('active', i === activeIdx));
     }
 
-    // Init
-    buildDecorativeQr();
-    chooseDish(ITEMS[0].id);
-    renderMenu();
-    updateTray();
+    // Initialize App
+    buildQrMatrix();
+    setSpotlight(activeSpotlightId);
+    renderAllMenuSections();
+    updateOrderUI();
   </script>
 </body>
 </html>
